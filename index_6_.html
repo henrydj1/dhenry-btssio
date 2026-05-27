@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===== EN-TÊTES DE SÉCURITÉ ===== -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src https://copilot.microsoft.com https://www.youtube.com https://youtube.com; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
+<title>Portfolio SISR — HENRY D'joston</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+/* ============================================================
+   ROOT & RESET
+   CHARTE GRAPHIQUE : CLAIR & PROFESSIONNEL (LIGHT THEME)
+============================================================ */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card2: #f1f5f9;
+  --accent: #2563eb;       /* Bleu Royal Corporate */
+  --accent2: #4f46e5;      /* Deep Indigo */
+  --accent3: #d97706;      /* Orange Ambré */
+  --danger: #ef4444;
+  --text: #0f172a;         /* Ardoise sombre */
+  --muted: #64748b;        /* Gris ardoise moyen */
+  --border: rgba(148, 163, 184, 0.15);
+  --border2: rgba(99, 102, 241, 0.12);
+  --radius: 8px;           /* Bordures arrondies modernes */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: Arial, sans-serif;
+  --font-display: Arial, sans-serif;
+  --nav-h: 70px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 10% 0%, rgba(37, 99, 235, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 60% at 90% 10%, rgba(99, 102, 241, 0.04) 0%, transparent 45%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(219, 234, 254, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 60%, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{cursor:none;font-family:var(--font-body);}
+input,textarea,select{font-family:var(--font-body);}
+
+/* ============================================================
+   STAGE UPLOAD ZONES
+============================================================ */
+.stage-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: var(--card);
+}
+.stage-dropzone:hover {
+  border-color: var(--accent) !important;
+  background: rgba(37, 99, 235, 0.02) !important;
+}
+.stage-dropzone.drag-over {
+  border-color: var(--accent2) !important;
+  background: rgba(79, 70, 229, 0.05) !important;
+  transform: scale(1.01);
+}
+.stage-file-item {
+  display:flex;align-items:center;gap:0.8rem;
+  padding:0.8rem 1.2rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+.stage-file-item:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.stage-file-name {
+  flex:1;font-size:0.85rem;font-weight:600;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stage-file-meta {
+  font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);
+  white-space:nowrap;
+}
+.stage-file-preview {
+  max-width:100%;max-height:160px;border-radius:4px;
+  border:1px solid var(--border);display:block;margin-top:0.5rem;
+}
+
+/* ============================================================
+   FILE MANAGER
+============================================================ */
+.file-item {
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:border-color 0.3s,transform 0.2s,box-shadow 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+}
+.file-item:hover {
+  border-color: rgba(37, 99, 235, 0.25);
+  transform: translateX(3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+}
+.file-icon { font-size:1.8rem; min-width:2rem; text-align:center; }
+.file-meta { flex:1; overflow:hidden; }
+.file-name {
+  font-weight:700; font-size:0.9rem; color:var(--text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.file-info {
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--muted);
+  margin-top:0.2rem; display:flex; gap:1rem;
+}
+.file-actions { display:flex; gap:0.5rem; flex-shrink:0; }
+.file-btn {
+  padding:0.45rem 0.9rem; font-size:0.75rem;
+  font-family:var(--font-mono); border-radius:var(--radius);
+  border:none; cursor:pointer; transition:all 0.2s;
+}
+.file-btn-dl {
+  background:rgba(37, 99, 235, 0.06); color:var(--accent);
+  border:1px solid rgba(37, 99, 235, 0.2);
+}
+.file-btn-dl:hover { background:rgba(37, 99, 235, 0.12); }
+.file-btn-del {
+  background:rgba(239,68,68,0.06); color:#ef4444;
+  border:1px solid rgba(239,68,68,0.18);
+}
+.file-btn-del:hover { background:rgba(239,68,68,0.12); }
+.file-preview-img {
+  max-width:100%; max-height:200px; border-radius:4px;
+  margin-top:0.8rem; border:1px solid var(--border);
+  display:block;
+}
+
+#drop-zone {
+  border: 2.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: all 0.3s;
+  background: var(--card);
+}
+#drop-zone.drag-over {
+  border-color:var(--accent) !important;
+  background:rgba(37, 99, 235, 0.04) !important;
+}
+
+/* ============================================================
+   CURSOR & INTERACTION
+============================================================ */
+#cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--accent);
+  border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode: normal;
+  opacity: 0.95;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(37, 99, 235, 0.35);
+  border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s,width 0.3s,height 0.3s;
+}
+body:hover #cursor{opacity:1;}
+
+/* ============================================================
+   BACKGROUND GRID + CANVAS
+============================================================ */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(99, 102, 241, 0.02) 1px,transparent 1px);
+  background-size:80px 80px;
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.5rem;
+  background:rgba(255, 255, 255, 0.85);
+  backdrop-filter:blur(25px);
+  border-bottom:1px solid var(--border);
+  box-shadow: 0 2px 15px rgba(15, 23, 42, 0.02);
+}
+.nav-logo{
+  font-family:var(--font-body);
+  font-weight: 800;
+  font-size:1.1rem;
+  color:var(--text);
+  display:flex;align-items:center;gap:0.4rem;
+}
+.nav-logo .bracket{color:var(--accent);font-weight:800;}
+.nav-links{
+  display:flex;align-items:center;gap:0.2rem;
+  list-style:none;
+}
+.nav-links li a{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.5rem 1.1rem;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:2px solid transparent;
+  transition:color 0.2s,border-color 0.2s;
+}
+.nav-links li a.active,
+.nav-links li a:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+}
+.nav-links li a .nav-num{
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  color:var(--accent);
+  opacity:0.65;
+}
+.nav-right{
+  display:flex;align-items:center;gap:1rem;
+}
+.status-pill{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.35rem 0.9rem;
+  background:rgba(34, 197, 94, 0.08);
+  border:1px solid rgba(34, 197, 94, 0.25);
+  border-radius:50px;
+  font-family:var(--font-mono);
+  font-size:0.7rem;
+  color:#15803d;
+}
+.pulse-dot{
+  width:7px;height:7px;
+  background:#16a34a;
+  border-radius:50%;
+  animation:pulseDot 2s infinite;
+}
+@keyframes pulseDot{
+  0%,100%{box-shadow:0 0 0 0 rgba(34, 197, 94, 0.4);}
+  50%{box-shadow:0 0 0 6px rgba(34, 197, 94, 0);}
+}
+.menu-toggle{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;
+  padding:4px;
+}
+.menu-toggle span{
+  width:24px;height:2px;background:var(--text);
+  display:block;transition:all 0.3s;
+}
+
+/* ============================================================
+   PAGES SYSTEM
+============================================================ */
+.page{
+  display:none;
+  min-height:100vh;
+  padding-top:var(--nav-h);
+  position:relative;
+  z-index:1;
+}
+.page.active{display:block;}
+
+/* ============================================================
+   SHARED COMPONENTS
+============================================================ */
+.container{max-width:1180px;margin:0 auto;padding:0 3.5rem;}
+.section-wrap{padding:5rem 0;}
+
+.chip{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:var(--font-mono);font-size:0.7rem;
+  padding:0.3rem 0.8rem;
+  border-radius:4px;
+  font-weight: 600;
+  letter-spacing:0.04em;
+}
+.chip-teal{background:rgba(13, 148, 136, 0.06);color:#0d9488;border:1px solid rgba(13, 148, 136, 0.2);}
+.chip-blue{background:rgba(37, 99, 235, 0.06);color:#2563eb;border:1px solid rgba(37, 99, 235, 0.2);}
+.chip-amber{background:rgba(217, 119, 6, 0.06);color:#d97706;border:1px solid rgba(217, 119, 6, 0.2);}
+.chip-red{background:rgba(220, 38, 38, 0.06);color:#dc2626;border:1px solid rgba(220, 38, 38, 0.2);}
+.chip-green{background:rgba(22, 163, 74, 0.06);color:#16a34a;border:1px solid rgba(22, 163, 74, 0.2);}
+
+.sec-eyebrow{
+  font-family:var(--font-mono);font-size:0.72rem;
+  color:var(--accent);letter-spacing:0.2em;
+  text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+  font-weight: 700;
+}
+.sec-eyebrow::before{
+  content:'';display:block;width:30px;height:2px;background:var(--accent);
+}
+.sec-title{
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:800;
+  line-height:1.15;margin-bottom:1.2rem;
+  letter-spacing:-0.02em;
+}
+.sec-title .hollow{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--accent);
+}
+.sec-desc{
+  font-size:1.05rem;color:#475569;
+  line-height:1.75;max-width:620px;
+}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.015);
+}
+.card:hover{
+  border-color:rgba(37, 99, 235, 0.25);
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(37, 99, 235, 0.05);
+}
+
+/* ============================================================
+   PAGE: ACCUEIL
+============================================================ */
+#home .hero{
+  min-height:calc(100vh - var(--nav-h));
+  display:grid;grid-template-columns:1.2fr 0.8fr;
+  align-items:center;gap:3rem;
+  padding:4rem 3.5rem;
+  max-width:1180px;margin:0 auto;
+}
+.hero-left{}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  margin-bottom:1.5rem;
+}
+.hero-tag-inner{
+  font-family:var(--font-mono);font-size:0.75rem;
+  font-weight: 700;
+  color:var(--accent);padding:0.4rem 1rem;
+  background:rgba(37, 99, 235, 0.06);
+  border:1px solid rgba(37, 99, 235, 0.2);
+  border-radius:4px;
+  animation:fadeSlide 0.7s ease both;
+}
+.hero-name{
+  font-size:clamp(3.2rem,5.5vw,5rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-0.03em;
+  margin-bottom:1rem;
+  color:#0f172a;
+  animation:fadeSlide 0.7s 0.1s ease both;
+}
+.hero-name .name-accent{
+  color:var(--accent);
+}
+.hero-role{
+  font-family:var(--font-mono);font-size:1.05rem;
+  font-weight: 700;
+  color:#334155;margin-bottom:1.8rem;
+  animation:fadeSlide 0.7s 0.2s ease both;
+}
+.hero-role .hl{color:var(--accent2);}
+.hero-bio{
+  font-size:1.05rem;line-height:1.75;
+  color:#475569;max-width:530px;
+  margin-bottom:2.2rem;
+  animation:fadeSlide 0.7s 0.3s ease both;
+}
+.hero-ctas{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeSlide 0.7s 0.4s ease both;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;
+  font-weight:700;font-size:0.85rem;
+  letter-spacing:0.05em;text-transform:uppercase;
+  transition:all 0.25s;
+  border:none;border-radius:var(--radius);
+}
+.btn-primary{
+  background:var(--accent);color:#ffffff;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(37, 99, 235, 0.03);}
+
+/* HERO RIGHT - terminal card (Always dark for SSH authenticity) */
+.hero-right{animation:fadeSlide 0.7s 0.5s ease both;}
+.terminal{
+  background:#090d16;
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(15, 23, 42, 0.12);
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:0.6rem;
+  padding:0.9rem 1.2rem;
+  background:rgba(255,255,255,0.02);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.t-dot{width:12px;height:12px;border-radius:50%;}
+.t-dot.red{background:#ef4444;}
+.t-dot.yellow{background:#f59e0b;}
+.t-dot.green{background:#22c55e;}
+.terminal-title{
+  flex:1;text-align:center;
+  font-family:var(--font-mono);font-size:0.72rem;color:#64748b;
+}
+.terminal-body{
+  padding:1.5rem;
+  font-family:var(--font-mono);font-size:0.8rem;
+  line-height:1.9;color:#94a3b8;
+}
+.t-line{display:block;margin-bottom:0.1rem;}
+.t-prompt{color:#38bdf8;}
+.t-cmd{color:#ffffff;}
+.t-output{color:#94a3b8;padding-left:1.5rem;}
+.t-key{color:#fbbf24;}
+.t-val{color:#34d399;}
+.t-comment{color:#64748b;font-style:italic;}
+.t-cursor{
+  display:inline-block;width:8px;height:14px;
+  background:#38bdf8;
+  animation:blink 1s infinite;vertical-align:middle;
+  margin-left:2px;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* HERO STATS */
+.hero-stats{
+  display:flex;gap:0;
+  margin-top:3rem;
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  animation:fadeSlide 0.7s 0.6s ease both;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+}
+.hero-stat{
+  flex:1;padding:1.5rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.hero-stat:last-child{border-right:none;}
+.h-stat-num{
+  font-size:2.2rem;font-weight:800;
+  color:var(--accent);font-family:var(--font-mono);
+}
+.h-stat-label{font-size:0.75rem;color:var(--muted);margin-top:0.3rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;}
+
+/* SCROLL INDICATOR */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  font-family:var(--font-mono);font-size:0.65rem;color:var(--muted);
+  animation:fadeIn 1s 1.2s ease both;
+}
+.scroll-line{
+  width:2px;height:50px;background:linear-gradient(var(--accent),transparent);
+  animation:scrollAnim 1.5s infinite;
+}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+@keyframes fadeSlide{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ============================================================
+   PAGE: À PROPOS
+============================================================ */
+#about .about-grid{
+  display:grid;grid-template-columns:0.8fr 1.2fr;
+  gap:4rem;align-items:start;
+}
+.about-photo-wrap{
+  position:sticky;top:calc(var(--nav-h) + 2rem);
+}
+.about-avatar{
+  width:100%;aspect-ratio:1;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+}
+.about-avatar::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,rgba(37,99,235,0.04),transparent 60%);
+}
+.about-avatar-label{
+  margin-top:1rem;
+  font-family:var(--font-mono);font-size:0.75rem;
+  font-weight: 700;
+  color:var(--muted);text-align:center;
+  padding:0.6rem;background:var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+}
+.about-info-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0.8rem;margin-top:1.5rem;
+}
+.about-info-item{
+  padding:0.9rem 1.2rem;background:var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+}
+.info-label{font-size:0.7rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.1em;font-weight: 700;}
+.info-val{font-size:0.9rem;font-weight:700;margin-top:0.25rem;}
+
+.about-content h3{font-size:1.8rem;font-weight:800;margin-bottom:1.2rem;color:#0f172a;}
+.about-content p{font-size:1rem;line-height:1.75;color:#334155;margin-bottom:1.5rem;}
+.about-content p strong{color:var(--text);font-weight: 700;}
+
+.values-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.2rem;margin-top:2.5rem;
+}
+.value-card{
+  padding:1.4rem;background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+}
+.value-icon{font-size:1.8rem;margin-bottom:0.8rem;}
+.value-title{font-weight:800;margin-bottom:0.4rem;font-size: 1rem;color:#0f172a;}
+.value-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+
+/* ============================================================
+   PAGE: COMPÉTENCES
+============================================================ */
+.skills-tabs{
+  display:flex;gap:0.2rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:3rem;
+}
+.skill-tab{
+  padding:0.9rem 1.8rem;
+  font-size:0.82rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted);background:none;border:none;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  margin-bottom:-1px;
+}
+.skill-tab.active{color:var(--accent);border-color:var(--accent);}
+.skill-tab:hover{color:var(--text);}
+
+.skill-tab-content{display:none;}
+.skill-tab-content.active{display:block;}
+
+.skills-masonry{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.skill-block{
+  background:var(--card);border:1px solid var(--border);
+  padding:1.6rem;border-radius:var(--radius);
+  position:relative;overflow:hidden;
+  transition:all 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.015);
+}
+.skill-block:hover{
+  border-color:rgba(37, 99, 235, 0.25);
+  transform:translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.04);
+}
+.skill-block::before{
+  content:'';position:absolute;
+  top:0;right:0;
+  width:60px;height:60px;
+  background:radial-gradient(circle,rgba(37,99,235,0.03),transparent);
+}
+.sb-icon{font-size:2rem;margin-bottom:0.8rem;}
+.sb-title{font-weight:800;font-size:1.05rem;margin-bottom:0.4rem;color:#0f172a;}
+.sb-level{
+  font-family:var(--font-mono);font-size:0.72rem;
+  font-weight: 700;
+  color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.sb-bar{height:6px;background:rgba(15, 23, 42, 0.05);margin-bottom:1rem;border-radius: 4px;overflow:hidden;}
+.sb-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(.25,1,.5,1);border-radius:4px;}
+.sb-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+
+/* RADAR CHART AREA (BAR REPRESENTATION IN LIGHT SYSTEM) */
+.radar-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:center;
+}
+.radar-labels{display:flex;flex-direction:column;gap:1.2rem;}
+.radar-item{display:flex;align-items:center;gap:1rem;}
+.radar-label{font-size:0.88rem;font-weight:700;min-width:180px;color:#334155;}
+.radar-bar{flex:1;height:8px;background:rgba(15, 23, 42, 0.05);border-radius:4px;overflow:hidden;}
+.radar-fill{
+  height:100%;border-radius:4px;width:0;
+  transition:width 1.2s cubic-bezier(.25,1,.5,1);
+}
+.rf-teal{background:linear-gradient(90deg,var(--accent),#0d9488);}
+.rf-blue{background:linear-gradient(90deg,var(--accent2),#3b82f6);}
+.rf-amber{background:linear-gradient(90deg,var(--accent3),#dc2626);}
+.radar-pct{font-family:var(--font-mono);font-size:0.8rem;font-weight: 700;color:var(--accent);min-width:35px;text-align:right;}
+
+/* ============================================================
+   PAGE: EXPÉRIENCES & TIMELINE
+============================================================ */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(var(--accent),rgba(37,99,235,0.05),var(--border));
+}
+.timeline-item{
+  position:relative;margin-bottom:3.5rem;
+  padding-left:2rem;
+}
+.timeline-dot{
+  position:absolute;left:-2rem;top:0.4rem;
+  width:15px;height:15px;
+  border:3px solid var(--accent);
+  background:var(--bg);border-radius:50%;
+  transform:translateX(calc(-50% + 1px));
+  box-shadow:0 0 10px rgba(37, 99, 235, 0.2);
+}
+.tl-header{
+  display:flex;align-items:flex-start;
+  justify-content:space-between;gap:1rem;
+  margin-bottom:1rem;
+}
+.tl-org{font-size:0.8rem;color:var(--muted);font-family:var(--font-mono);margin-bottom:0.3rem;font-weight: 700;}
+.tl-title{font-size:1.3rem;font-weight:800;color:#0f172a;}
+.tl-date{
+  font-family:var(--font-mono);font-size:0.75rem;
+  font-weight: 700;
+  color:var(--accent);white-space:nowrap;
+  padding:0.35rem 0.85rem;
+  background:rgba(37, 99, 235, 0.06);
+  border:1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 4px;
+}
+.tl-desc{font-size:0.95rem;color:#334155;line-height:1.7;margin-bottom:1.2rem;}
+.tl-tasks{
+  display:flex;flex-direction:column;gap:0.6rem;
+  margin-bottom:1.2rem;
+}
+.tl-task{
+  display:flex;align-items:flex-start;gap:0.8rem;
+  font-size:0.88rem;line-height:1.6;color:#475569;
+}
+.tl-task::before{
+  content:'';color:var(--accent);
+  font-size:1rem;
+  flex-shrink:0;margin-top:-0.05rem;
+}
+.tl-tech{display:flex;flex-wrap:wrap;gap:0.4rem;}
+
+/* FORMATION CARDS */
+.formation-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;margin-top:4rem;
+}
+.formation-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:1.8rem;border-radius:var(--radius);
+  display:flex;gap:1.2rem;
+  transition:all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+}
+.formation-card:hover{border-color:rgba(79, 70, 229, 0.25);transform:translateY(-3px);box-shadow: 0 8px 25px rgba(79, 70, 229, 0.04);}
+.fc-icon{font-size:2.5rem;min-width:2.5rem;}
+.fc-year{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);font-weight: 700;}
+.fc-title{font-weight:800;font-size:1.05rem;margin:0.3rem 0;color:#0f172a;}
+.fc-school{font-size:0.85rem;color:#475569;line-height: 1.5;}
+
+/* ============================================================
+   PAGE: PROJETS & VEILLE TECHNOLOGIQUE
+============================================================ */
+.veille-filter{
+  display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:3rem;
+}
+.vf-btn{
+  font-size:0.78rem;font-weight:700;
+  padding:0.5rem 1.2rem;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted);border-radius:50px;
+  transition:all 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+}
+.vf-btn.active,
+.vf-btn:hover{background:rgba(37, 99, 235, 0.06);border-color:rgba(37, 99, 235, 0.3);color:var(--accent);}
+
+.veille-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.veille-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  transition:all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.015);
+}
+.veille-card:hover{
+  border-color:rgba(37, 99, 235, 0.3);
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(37, 99, 235, 0.06);
+}
+.vc-header{
+  padding:1.5rem 1.5rem 1rem;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.vc-cat{
+  font-family:var(--font-mono);font-size:0.65rem;
+  font-weight: 700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.vc-title{font-weight:800;font-size:1.05rem;line-height:1.35;color:#0f172a;}
+.vc-icon{font-size:2rem;opacity:0.8;}
+.vc-body{padding:1.2rem 1.5rem;}
+.vc-desc{font-size:0.88rem;color:#334155;line-height:1.65;margin-bottom:1.2rem;}
+.vc-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.9rem 1.5rem;
+  border-top:1px solid var(--border);
+  font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);
+  background: #f8fafc;
+}
+.vc-source{color:var(--accent2);font-weight: 700;}
+
+/* ============================================================
+   PAGE: CONTACT
+============================================================ */
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1.3fr;
+  gap:4rem;align-items:start;
+}
+.contact-info h3{font-size:1.6rem;font-weight:800;margin-bottom:1rem;color:#0f172a;}
+.contact-info p{font-size:0.98rem;color:#475569;line-height:1.7;margin-bottom:2rem;}
+.contact-links{display:flex;flex-direction:column;gap:0.8rem;}
+.contact-link-item{
+  display:flex;align-items:center;gap:1.2rem;
+  padding:1rem 1.2rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);
+  transition:border-color 0.3s, box-shadow 0.3s;
+  font-size:0.9rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+}
+.contact-link-item:hover{border-color:rgba(37, 99, 235, 0.25);box-shadow: 0 4px 15px rgba(37, 99, 235, 0.03);}
+.cl-icon{font-size:1.5rem;min-width:1.8rem;text-align:center;}
+.cl-label{font-size:0.7rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;font-weight: 700;}
+.cl-val{font-weight:700;margin-top:0.15rem;color:#0f172a;}
+
+/* FORM */
+.contact-form-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+}
+.form-header{
+  padding:1.2rem 1.8rem;
+  background:rgba(37, 99, 235, 0.03);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.8rem;
+  font-family:var(--font-mono);font-size:0.78rem;
+}
+.form-header-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;}
+.contact-form{padding:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem;}
+.form-group.full{grid-column:1/-1;}
+.form-label{
+  font-size:0.75rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);font-family:var(--font-mono);
+}
+.form-input,.form-textarea,.form-select{
+  background: #ffffff;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:0.85rem 1rem;
+  font-size:0.9rem;
+  border-radius:var(--radius);
+  transition:border-color 0.2s,box-shadow 0.2s;
+  outline:none;width:100%;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  border-color:rgba(37, 99, 235, 0.4);
+  box-shadow:0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+.form-textarea{resize:vertical;min-height:140px;}
+.form-select option{background:var(--card);color:var(--text);}
+.form-submit{
+  width:100%;padding:1rem;
+  background:var(--accent);color:#ffffff;
+  font-weight:800;font-size:0.88rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:none;border-radius:var(--radius);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+.form-submit:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);}
+.form-submit:active{transform:none;}
+
+/* MESSAGES TABLE */
+.db-section{
+  margin-top:4rem;padding:2rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.015);
+}
+.db-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1.5rem;
+}
+.db-title{
+  font-family:var(--font-mono);font-size:0.82rem;
+  font-weight: 700;
+  color:var(--accent);display:flex;align-items:center;gap:0.6rem;
+}
+.db-count{
+  font-size:0.7rem;padding:0.2rem 0.6rem;
+  background:rgba(37, 99, 235, 0.06);border:1px solid var(--border);
+  border-radius:50px;
+}
+.btn-clear{
+  font-size:0.75rem;padding:0.4rem 0.9rem;
+  background:rgba(239,68,68,0.06);color:#ef4444;
+  border:1px solid rgba(239,68,68,0.18);border-radius:var(--radius);
+  font-family:var(--font-mono);font-weight: 700;
+}
+.db-table{width:100%;border-collapse:collapse;}
+.db-table th{
+  text-align:left;font-family:var(--font-mono);font-size:0.7rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);padding:0.7rem 1rem;
+  border-bottom:1px solid var(--border);
+}
+.db-table td{
+  font-size:0.85rem;padding:0.9rem 1rem;
+  border-bottom:1px solid rgba(15, 23, 42, 0.03);
+  color:#334155;vertical-align:top;
+}
+.db-table tr:hover td{background:rgba(37, 99, 235, 0.02);}
+.db-table .td-name{font-weight:700;color:var(--text);}
+.db-table .td-msg{max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.db-empty{
+  text-align:center;padding:3rem;
+  font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);
+}
+.badge-sujet{
+  font-size:0.68rem;padding:0.2rem 0.6rem;
+  border-radius:3px;font-family:var(--font-mono);
+}
+
+.vc-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.8rem 0 0.3rem;
+}
+.vc-def { font-size: 0.85rem; color: #334155; line-height: 1.6; margin-bottom: 0.6rem; }
+.vc-list { list-style: none; padding: 0; margin: 0 0 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.vc-list li { font-size: 0.82rem; color: #475569; line-height: 1.5; padding-left: 1rem; position: relative; }
+.vc-list.avantages li::before { content: '+'; color: #16a34a; position: absolute; left: 0; font-weight: 700; }
+.vc-list.inconvenients li::before { content: '−'; color: #ef4444; position: absolute; left: 0; font-weight: 700; }
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--card);border:1px solid rgba(37, 99, 235, 0.3);
+  padding:1rem 1.5rem;border-radius:var(--radius);
+  font-size:0.88rem;
+  box-shadow:0 10px 35px rgba(15, 23, 42, 0.08);
+  display:none;align-items:center;gap:0.8rem;
+  transform:translateY(100px);opacity:0;
+  transition:all 0.4s cubic-bezier(.34,1.56,.64,1);
+  max-width:340px;
+}
+#toast.show{transform:none;opacity:1;}
+#toast.success{border-color: #22c55e;}
+#toast.success .toast-icon::before{content:'';color:#22c55e;}
+#toast.error{border-color: #ef4444;}
+#toast.error .toast-icon::before{content:'';color:#ef4444;}
+.toast-icon{font-size:1.2rem;font-weight:800;}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{
+  position:relative;z-index:1;
+  padding:3rem 3.5rem 2rem;
+  border-top:1px solid var(--border);
+  max-width:1180px;margin:0 auto;
+}
+.footer-grid{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:2rem;
+}
+.footer-logo{font-family:var(--font-mono);font-size:0.85rem;font-weight: 700;color:var(--accent);}
+.footer-copy{font-size:0.8rem;color:var(--muted);font-family:var(--font-mono);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{
+  font-size:0.8rem;color:var(--muted);
+  font-family:var(--font-mono);transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--accent);}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1024px){
+  .skills-masonry{grid-template-columns:1fr 1fr;}
+  .veille-grid{grid-template-columns:1fr 1fr;}
+  nav{padding:0 2rem;}
+  .container{padding:0 2rem;}
+  #home .hero{padding:4rem 2rem;grid-template-columns:1fr;gap:2rem;}
+  .hero-right{display:none;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:var(--nav-h);left:0;right:0;
+    background:rgba(255, 255, 255, 0.98);
+    padding:2rem;gap:0.5rem;
+    border-bottom:1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .menu-toggle{display:flex;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-photo-wrap{position:static;}
+  .skills-masonry{grid-template-columns:1fr;}
+  .veille-grid{grid-template-columns:1fr;}
+  .contact-layout{grid-template-columns:1fr;}
+  .formation-grid{grid-template-columns:1fr;}
+  .radar-wrap{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;}
+  .hero-stat{min-width:50%;border-bottom:1px solid var(--border);}
+  .hero-stat:nth-child(even){border-right:none;}
+  #cursor,#cursor-ring{display:none;}
+  body{cursor:auto;}button{cursor:pointer;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+
+<!-- BACKGROUND -->
+<div class="grid-bg"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- TOAST -->
+<div id="toast"><span class="toast-icon"></span><span id="toast-msg"></span></div>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav>
+  <div class="nav-logo">
+    HENRYDJ portfolio
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">
+      Accueil
+    </a></li>
+    <li><a href="#" onclick="showPage('about')" data-page="about">
+    À propos
+    </a></li>
+    <li><a href="#" onclick="showPage('skills')" data-page="skills">
+      Compétences
+    </a></li>
+    <li><a href="#" onclick="showPage('experience')" data-page="experience">
+      Expérience
+    </a></li>
+    <li><a href="#" onclick="showPage('projects')" data-page="projects">
+      Projets
+    </a></li>
+    <li><a href="#" onclick="showPage('stages')" data-page="stages">
+      Stages
+    </a></li>
+    <li><a href="#" onclick="showPage('certificats')" data-page="certificats">
+      Certificats
+    </a></li>
+    <li><a href="#" onclick="showPage('veille')" data-page="veille">
+      Veille
+    </a></li>
+    <li><a href="#" onclick="showPage('ressources')" data-page="ressources">
+      Ressources
+    </a></li>
+    <li><a href="#" onclick="showPage('contact')" data-page="contact">
+      Contact
+    </a></li>
+    <li><a href="#" onclick="showPage('mentions-legales')" data-page="mentions-legales">
+      Mentions légales
+    </a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGE: ACCUEIL
+============================================================ -->
+<div class="page active" id="home">
+  <div class="hero" style="position:relative;">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <div class="hero-tag-inner">BTS SIO — Option SISR</div>
+      </div>
+      <h1 class="hero-name">
+        Je suis Henry<br><span class="name-accent">D'joston</span>
+      </h1>
+      <p class="hero-role">
+        Technicien Réseaux & Systèmes — <span class="hl">Infrastructures Réseaux</span>
+      </p>
+      <p class="hero-bio">
+        Les réseaux, les serveurs, la sécurité — c'est ce qui me fait lever le matin. J'aime comprendre comment les choses fonctionnent vraiment, les démonter, les reconfigurer, et les faire tourner mieux qu'avant. En stage comme en cours, je cherche toujours à aller plus loin que ce qu'on me demande.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="showPage('projects')">
+          Découvrir mes projets →
+        </button>
+        <button class="btn btn-ghost" onclick="showPage('contact')">
+          Me contacter
+        </button>
+        <a class="btn btn-ghost" href="hjer_CV.pdf" download="hjer_CV.pdf">Télécharger mon CV</a>
+      </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE:À PROPOS
+============================================================ */ -->
+<div class="page" id="about">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">À propos de moi</div>
+      <h2 class="sec-title">Qui suis-je<span class="hollow">vraiment</span> ?</h2>
+      <div class="about-grid">
+        <div class="about-photo-wrap reveal">
+          <div class="about-avatar"><img src="henrd.png"alt=""></div>
+          <div class="about-avatar-label">Henry D'joston — Technicien SIO</div>
+          <div class="about-info-grid">
+            <div class="about-info-item">
+              <div class="info-label">Spécialité</div>
+              <div class="info-val" style="color:var(--accent)">SISR (Infrastructure)</div>
+            </div>
+            <div class="about-info-item">
+              <div class="info-label">Diplôme visé</div>
+              <div class="info-val">BTS SIO</div>
+            </div>
+            <div class="about-info-item">
+              <div class="info-label">Localisation</div>
+              <div class="info-val">Remire-Montjoly, Guyane</div>
+            </div>
+            <div class="about-info-item">
+              <div class="info-label">Recherche</div>
+              <div class="info-val" style="color:var(--accent2)">Alternance Licence Pro</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <h3>Mon Parcours et mes Ambitions</h3>
+          <p style="margin-top:1rem;">
+            Je suis étudiant en <strong>BTS SIO option SISR</strong> au Lycée Melkior-Garré à Cayenne. Depuis quelques années maintenant, j'ai une vraie fascination pour ce qui se passe "derrière" — les serveurs, les câbles, les protocoles, tout ce qu'on ne voit pas mais qui fait tourner tout le reste.
+          </p>
+          <p>
+            L'option <strong>SISR</strong>, c'est un choix que j'ai fait avec conviction. Ce qui me plaît vraiment, c'est de comprendre comment les données circulent d'un point à un autre, pourquoi un réseau peut tomber, et comment le sécuriser avant même que ça arrive. J'aime autant résoudre un problème que l'anticiper.
+          </p>
+          
+          <h3 style="margin-top:3rem;">Mes Valeurs Professionnelles</h3>
+          <div class="values-grid">
+            <div class="value-card">
+              
+              <div class="value-title">Sécurité d'abord</div>
+              <div class="value-desc">La Sécurité, ce n'est pas une option qu'on ajoute à la fin — c'est quelque chose que j'intègre dès le départ, à chaque couche de l'infrastructure.</div>
+            </div>
+
+          <div class="value-card">
+              <div class="value-title">Curiosité Continue</div>
+              <div class="value-desc">Le domaine bouge vite, et j'aime apprendre. Je lis, je teste, je regarde ce qui évolue — pas par obligation, mais parce que ça m'intéresse vraiment.</div>
+             </div>
+            <div class="value-card">
+              
+              <div class="value-title">Esprit de Service</div>
+              <div class="value-desc">La technique ne sert à rien si elle ne répond pas à un vrai besoin. J'aime les échanges avec les utilisateurs — comprendre ce qu'ils vivent et trouver des solutions qui tiennent dans le temps.</div>
+            </div>
+          </div>
+                 </div>
+                </div>
+              </div>
+         </div>
+          </div>
+           </div>
+          </div>
+
+              </div>
+          </div>
+ 
+
+
+<!-- ============================================================
+     PAGE: COMPÉTENCES
+============================================================ */ -->
+<div class="page" id="skills">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Mes expertises techniques</div>
+      <h2 class="sec-title">Mes <span class="hollow">Compétences</span></h2>
+      <p class="sec-desc">Voici un aperçu honnête de là où j'en suis — ce que je maîtrise bien, ce que j'apprends encore, et ce sur quoi je travaille activement.</p>
+
+      <div class="skills-tabs" style="margin-top:3rem;">
+        <button class="skill-tab active" onclick="switchTab(this, 'tab-reseaux')"> Réseaux &amp; Téléphonie</button>
+        <button class="skill-tab" onclick="switchTab(this, 'tab-secu')"> Sécurité &amp; Outils</button>
+      </div>
+
+      <!-- TAB: RESEAUX & TELEPHONIE -->
+      <div class="skill-tab-content active" id="tab-reseaux">
+        <div class="skills-masonry">
+          <div class="skill-block reveal">
+            
+            <div class="sb-title">Routage &amp; Commutation</div>
+            <div class="sb-level"> Avancé — 85%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="85"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-teal">Cisco IOS</span><span class="chip chip-teal">VLAN / Trunk</span>
+              <span class="chip chip-teal">Spanning Tree</span>
+            </div>
+          </div>
+          <div class="skill-block reveal">
+            
+            <div class="sb-title">Téléphonie IP (IPBX)</div>
+            <div class="sb-level"> Avancé — 80%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="80"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-blue">3CX</span><span class="chip chip-blue">VoIP / SIP</span>
+              <span class="chip chip-blue">IVR (Répondeur)</span><span class="chip chip-blue">Provisioning</span>
+            </div>
+          </div>
+          <div class="skill-block reveal">
+            
+            <div class="sb-title">Services Réseau de Base</div>
+            <div class="sb-level"> Très Avancé — 90%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="90"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-teal">DNS BIND</span><span class="chip chip-teal">DHCP Server</span>
+            </div>
+          </div>
+          <div class="skill-block reveal">
+            
+  
+            
+            <div class="sb-title">Outils de Simulation</div>
+            <div class="sb-level"> Avancé — 85%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="85"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-teal">Cisco Packet Tracer</span>
+            </div>
+          </div>
+          <div class="skill-block reveal">
+            
+            <div class="sb-title">Linux Administration</div>
+            <div class="sb-level"> Avancé — 82%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="82"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-teal">Debian / Ubuntu</span>
+            </div>
+          </div>
+          <div class="skill-block reveal">
+            
+            <div class="sb-title">Windows Server</div>
+            <div class="sb-level"> Avancé — 88%</div>
+            <div class="sb-bar"><div class="sb-bar-fill" data-w="88"></div></div>
+            <div class="sb-tags">
+              <span class="chip chip-blue">Active Directory DS</span>
+              <span class="chip chip-blue">Déploiement Serveur RADIUS</span>
+              <span class="chip chip-blue">VPN Utilisateurs Distants</span>
+              <span class="chip chip-blue">DNS / DHCP</span>
+              <span class="chip chip-blue">PowerShell</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: SÉCURITÉ -->
+      <div class="skill-tab-content" id="tab-secu">
+        <div class="radar-wrap reveal">
+          <div>
+            <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:0.5rem;color:#0f172a;">Sécurité des Systèmes</h3>
+            <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;">Auto-évaluation de mes compétences appliquées à la cybersécurité des infrastructures d'entreprise.</p>
+            <div class="radar-labels">
+              <div class="radar-item">
+                <div class="radar-label">Pare-feu</div>
+                <div class="radar-bar"><div class="radar-fill rf-teal" data-w="80"></div></div>
+                <div class="radar-pct">80%</div>
+              </div>
+              <div class="radar-item">
+                <div class="radar-label">Réseaux Privés Virtuels (VPN)</div>
+                <div class="radar-bar"><div class="radar-fill rf-teal" data-w="75"></div></div>
+                <div class="radar-pct">75%</div>
+              </div>
+              <div class="radar-item">
+                <div class="radar-label">Hardening système &amp; GPO</div>
+                <div class="radar-bar"><div class="radar-fill rf-teal" data-w="82"></div></div>
+                <div class="radar-pct">82%</div>
+              </div>
+              <div class="radar-item">
+                <div class="radar-label">Analyse de vulnérabilités</div>
+                <div class="radar-bar"><div class="radar-fill rf-teal" data-w="60"></div></div>
+                <div class="radar-pct">60%</div>
+              </div>
+            </div>
+          </div>
+          <div class="skills-masonry" style="grid-template-columns:1fr;gap:1.2rem;">
+            <div class="skill-block">
+              
+              <div class="sb-title">Outils de Sécurité &amp; Protocoles</div>
+              <div class="sb-tags">
+                <span class="chip chip-amber">Wireshark (Analyse de trames)</span>
+                <span class="chip chip-amber">SSH-Keys / OpenSSL</span>
+                <span class="chip chip-amber">Fail2Ban</span>
+              </div>
+            </div>
+            <div class="skill-block">
+              
+              <div class="sb-title">Référentiels &amp; Bonnes Pratiques</div>
+              <div class="sb-tags" style="flex-direction:column;gap:0.5rem;">
+                <a href="https://www.ssi.gouv.fr/guide/guide-dhygiene-informatique/" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(37,99,235,0.06);color:var(--accent);border:1px solid rgba(37,99,235,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(37,99,235,0.14)'" onmouseout="this.style.background='rgba(37,99,235,0.06)'">
+                   Guide Hygiène Informatique — ANSSI
+                </a>
+                <a href="https://www.ssi.gouv.fr/entreprise/bonnes-pratiques/" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(37,99,235,0.06);color:var(--accent);border:1px solid rgba(37,99,235,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(37,99,235,0.14)'" onmouseout="this.style.background='rgba(37,99,235,0.06)'">
+                   Bonnes Pratiques Cybersécurité — ANSSI
+                </a>
+                <a href="https://csrc.nist.gov/publications/detail/sp/800-207/final" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(79,70,229,0.06);color:var(--accent2);border:1px solid rgba(79,70,229,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(79,70,229,0.14)'" onmouseout="this.style.background='rgba(79,70,229,0.06)'">
+                   NIST SP 800-207 — Zero Trust Architecture
+                </a>
+                <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(13,148,136,0.06);color:#0d9488;border:1px solid rgba(13,148,136,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(13,148,136,0.14)'" onmouseout="this.style.background='rgba(13,148,136,0.06)'">
+                   Alertes & amp; Bulletins — CERT-FR
+                </a>
+                <a href="https://ubuntu.com/security/notices" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(217,119,6,0.06);color:#d97706;border:1px solid rgba(217,119,6,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(217,119,6,0.14)'" onmouseout="this.style.background='rgba(217,119,6,0.06)'">
+                   Ubuntu Security Notices — Canonical
+                </a>
+                <a href="https://messervices.cyber.gouv.fr/guides/securiser-une-architecture-de-telephonie-sur-ip" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.3rem 0.7rem;background:rgba(217,119,6,0.06);color:#3f6fc2;border:1px solid rgba(217,119,6,0.2);border-radius:4px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;text-decoration:none;transition:background 0.2s;"
+                   onmouseover="this.style.background='rgba(217,119,6,0.14)'" onmouseout="this.style.background='rgba(217,119,6,0.06)'">
+                    Sécuriser une architecture de Télephonie sur ip- ANSSI
+                   </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SECTION: TABLEAU DE BORD COMPETENCES (PDF RAPPORT SYNTHESE)
+      ============================================================ */ -->
+      <div style="margin-top:4rem;" class="reveal">
+        <div class="sec-eyebrow" style="margin-bottom:1rem;">Documentation Officielle</div>
+        <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:0.5rem;color:#0f172a;">Tableau de Synthèse des <span class="hollow">Compétences</span></h3>
+        <p style="font-size:0.95rem;color:#475569;margin-bottom:2rem;">Téléchargez mon tableau de synthèse officiel du portefeuille de compétences pour l'épreuve E4/E5/E6 du BTS SIO option SISR.</p>
+        <div style="display:flex;align-items:center;gap:1.5rem;padding:1.8rem 2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow: 0 4px 10px rgba(0,0,0,0.01);">
+          <div style="width:100%;aspect-ratio:16/9;background:var(--card2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;"><span style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:600;"><img src="tableau synthèse1.jpg" alt=""></span></div>
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:1.05rem;color:var(--text);margin-bottom:0.3rem;">Tableau de bord de compétences SISR</div>
+            <div style="font-size:0.82rem;color:var(--muted);font-family:var(--font-mono);">Format PDF officiel - Validé par les formateurs du BTS</div>
+          </div>
+          <a href="tableau synthèse.pdf" download
+            style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+            onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--accent)';this.style.transform='none'"
+          >
+            ↓ Télécharger le PDF
+          </a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: EXPÉRIENCE
+============================================================ */ -->
+<div class="page" id="experience">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Mon Parcours Professionnel</div>
+      <h2 class="sec-title">Expériences & <span class="hollow">Formation</span></h2>
+      <p class="sec-desc">Mes expériences en entreprise, les projets sur lesquels j'ai travaillé, et le chemin parcouru depuis le début.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:4rem;">
+
+        <!-- TIMELINE EXPÉRIENCES -->
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:2rem;color:var(--muted);font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;">// Stages en Entreprise</h3>
+          <div class="timeline">
+          
+            <!-- STAGE 2 : Mairie de Cayenne -->
+            <div class="timeline-item reveal">
+              <div class="timeline-dot"></div>
+              <div class="tl-header">
+                <div>
+                  <div class="tl-org">Mairie de CAYENNE- DSIN,Guyane</div>
+                  <div class="tl-title" style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+                    Technicien Administrateur Systèmes ; Réseaux
+                    <a href="docs/stage-mairie de Cayenne.pdf" download
+                      style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.8rem;background:rgba(37,99,235,0.06);color:var(--accent);font-size:0.7rem;font-weight:700;font-family:var(--font-mono);letter-spacing:0.06em;border:1px solid rgba(37,99,235,0.2);border-radius:4px;text-decoration:none;white-space:nowrap;transition:background 0.2s;"
+                      onmouseover="this.style.background='rgba(37,99,235,0.12)'"
+                      onmouseout="this.style.background='rgba(37,99,235,0.06)'"
+                    >Rapport pdf</a>
+                  </div>
+                </div>
+                <div class="tl-date">Janv - Fév 2026</div>
+              </div>
+              <div class="tl-desc">Mon stage de deuxième anne (5 semaines) au sein du service DSIN  en Guyane. Une expérience très terrain, où j'ai pu toucher  des sujets variés sur de vraies infrastructures en production.</div>
+              <div class="tl-tasks">
+                <div class="tl-task"><strong>IPBX 3CX :</strong> Déploiement et configuration complète du serveur de téléphonie, création d'extensions, répondeur numérique (IVR), provisioning de téléphones et personnalisation de logo/fond d'écran.</div>
+              </div>
+              <div class="tl-tech">
+                <span class="chip chip-teal">3CX VoIP</span>
+                
+              </div>
+            </div>
+
+            <!-- STAGE 1 : MAIRIE DE CAYENNE -->
+            <div class="timeline-item reveal">
+              <div class="timeline-dot" style="border-color:var(--accent2);box-shadow:0 0 10px rgba(79,70,229,0.2)"></div>
+              <div class="tl-header">
+                <div>
+                  <div class="tl-org">Mairie de Cayenne — Cayenne, Guyane</div>
+                  <div class="tl-title" style="display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+                    Mairie de cayenne- DSIN 
+                    <a href="RAPPORT DE STAGE 1.pdf" download
+                      style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.8rem;background:rgba(79,70,229,0.06);color:var(--accent2);font-size:0.7rem;font-weight:700;font-family:var(--font-mono);letter-spacing:0.06em;border:1px solid rgba(79,70,229,0.2);border-radius:4px;text-decoration:none;white-space:nowrap;transition:background 0.2s;"
+                      onmouseover="this.style.background='rgba(79,70,229,0.12)'"
+                      onmouseout="this.style.background='rgba(79,70,229,0.06)'"
+                    > Rapport PDF</a>
+                  </div>
+                </div>
+                <div class="tl-date">juin - Juillet 2025</div>
+              </div>
+              <div class="tl-desc">Mon premier stage (5 semaines) à la DSIN de la mairie de Cayenne. Un bon premier contact avec le monde réel — support utilisateurs, maintenance, gestion du parc.</div>
+              <div class="tl-tasks">
+                <div class="tl-task">Configuration des VLANs</div>
+                <div class="tl-task">Installation d'un nouveau serveur 3CX VOIP.</div>
+              
+              </div>
+              <div class="tl-tech">
+                <span class="chip chip-green">Aruba Switchs</span>
+                <span class="chip chip-green">Putty</span>
+                <span class="chip chip-green">Visio</span>
+              </div>
+            </div>
+
+  
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FORMATION ACADMIQUE -->
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:2rem;color:var(--muted);font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;">// Parcours Scolaire &amp; Certifs</h3>
+
+          <div class="formation-grid" style="grid-template-columns:1fr; gap: 1.2rem;">
+            
+            <div class="formation-card reveal">
+              
+              <div>
+                <div class="fc-year">2024 → 2026  En cours</div>
+                <div class="fc-title">BTS SIO (Services Informatiques aux Organisations)</div>
+                <div class="fc-school"><strong>Option SISR</strong> — Solutions d'Infrastructure, Systèmes et Réseaux<br>Lyce Polyvalent MELKIOR-GARRE, Cayenne (Guyane)</div>
+              </div>
+            </div>
+
+            <div class="formation-card reveal" style="border-color:rgba(34,197,94,0.15)">
+              
+              <div>
+                <div class="fc-year">2023 – 2024  Obtenu</div>
+                <div class="fc-title">Mention Complémentaire — Technicien en énergies Renouvelables</div>
+                <div class="fc-school">Lycée Professionnel Jean-Marie MICHOTTE, Cayenne <br>Mention Assez-Bien</div>
+              </div>
+            </div>
+
+            <div class="formation-card reveal">
+              
+              <div>
+                <div class="fc-year">2023  Obtenu</div>
+                <div class="fc-title">Baccalaurat Professionnel Electrotechnique</div>
+                <div class="fc-school">Lycée Professionnel Jean-Marie MICHOTTE, Cayenne<br>Mention Assez-Bien</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: PROJETS
+============================================================ */ -->
+<div class="page" id="projects">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Mes Réalisations Pratiques</div>
+      <h2 class="sec-title">Mes <span class="hollow">Projets</span></h2>
+      <p class="sec-desc">Des projets concrets, sur de vraies infrastructures. Pour chacun, je détaille le contexte, ce que j'ai fait, et les compétences que ça m'a apportés.</p>
+
+      <div class="veille-filter" style="margin-top:2.5rem;">
+        <button class="vf-btn active" onclick="filterProjet(this,'all')">Tous</button>
+        <button class="vf-btn" onclick="filterProjet(this,'telephonie')"> Téléphonie IP</button>
+        <button class="vf-btn" onclick="filterProjet(this,'systeme')"> Systèmes</button>
+      </div>
+
+      <div class="veille-grid" id="projets-grid" style="margin-top:2rem;">
+
+        <!-- PROJET 1 : 3CX -->
+        <div class="veille-card reveal projet-card" data-cat="telephonie">
+          <a href="docs/topology-3cx.png" target="_blank" style="display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--card2);border-bottom:1px solid var(--border);">
+            <img src="docs/topology-3cx.png" alt="Topologie Rseau 3CX" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+          </a>
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:var(--accent)"> Téléphonie IP</div>
+              <div class="vc-title">Projet 1 — Déploiement d'une solution 3CX en entreprise</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-desc">
+              Lors de mon stage, j'ai pris en charge la mise d'un fonf d'écran complète  des postes téléphoniques VoIP 3CX. J'ai ajouté des nouveaux utilisateurs, mise en place le répondeur automatique.
+            </div>
+            <div style="margin-bottom:1.2rem;">
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Compétences BTS Valides</div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="chip chip-teal">B1.1 — Gestion du patrimoine</span>
+                <span class="chip chip-blue">B2.3 — Services téléphoniques</span>
+                <span class="chip chip-amber">B3.2 — Documentation technique</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <span class="chip chip-teal">3CX Server</span><span class="chip chip-teal">Protocol SIP</span>
+            </div>
+            
+          </div>
+            <div>
+                <a href="raport de projet.pdf" download
+            style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+            onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--accent)';this.style.transform='none'"
+                  >
+            ↓ Télécharger le PDF
+          </a>
+            </div>
+        </div>
+
+        <!-- PROJET 2 : WINDOWS SERVER -->
+        <!-- PROJET 2 : RADIUS VPN -->
+        <div class="veille-card reveal projet-card" data-cat="systeme">
+          <div style="width:100%;aspect-ratio:16/9;background:var(--card2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;"><span style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:600;"><img src="topology-windows-server.png" alt=""></span></div>
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:#2563eb"> Systèmes</div>
+              <div class="vc-title">Projet 2 — Déploiement Serveur RADIUS — VPN  Distance</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-desc">
+              J'ai mis en place un serveur RADIUS sur windows Serveur pour centraliser l'authentification des utilisateurs, couplé  un accès VPN sécurisé pour le travail  distance. L'objectif tait de ne plus laisser les connexions distantes non contrles — chaque utilisateur s'authentifie proprement via EAP/TLS, avec les droits qui correspondent  son profil dans l'Active Directory.
+            </div>
+            <div style="margin-bottom:1.2rem;">
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Compétences BTS Valides</div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <span class="chip chip-teal">B1.2 — Gestion des configurations</span>
+                <span class="chip chip-blue">B2.3 — Accès distant sécurisé</span>
+                <span class="chip chip-amber">B3.1 — Sécurité réseau</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <span class="chip chip-blue">RADIUS</span><span class="chip chip-blue">VPN</span>
+              <span class="chip chip-teal">EAP/TLS</span><span class="chip chip-teal">Active Directory</span>
+            </div>
+          
+          </div>
+          <div>
+              <a href="raport de projet.pdf" download
+            style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+            onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--accent)';this.style.transform='none'"
+          >
+            ↓ Télécharger le PDF
+          </a>
+
+            </div>
+        </div>
+
+      </div><!-- end grid -->
+
+      
+              
+            </div>
+          </div>
+          <div style="margin-bottom:1rem;">
+            <label style="font-size:0.72rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:0.4rem;font-weight:700;">Description *</label>
+            <textarea id="proj-desc" placeholder="Dcris ce que tu as fait, le contexte, les outils utiliss..." class="form-textarea" style="width:100%;min-height:90px;"></textarea>
+          </div>
+        
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: STAGES
+============================================================ -->
+<div class="page" id="stages">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Experiences Professionnelles</div>
+      <h2 class="sec-title">Mes <span class="hollow">Stages</span></h2>
+      <p class="sec-desc">Deux periodes de stage en entreprise, deux niveaux de responsabilite, une progression constante vers l'autonomie technique.</p>
+
+      <!-- ONGLETS STAGE 1 / STAGE 2 -->
+      <div class="skills-tabs" style="margin-top:2.5rem;">
+        <button class="skill-tab active" onclick="switchStageTab(this,'stab-1')">
+          Stage 1 — 1ere Annee (juin/juillet 2025)
+        </button>
+        <button class="skill-tab" onclick="switchStageTab(this,'stab-2')">
+          Stage 2 — 2eme Annee (Janv/Fev 2026)
+        </button>
+      </div>
+
+      <!-- ==================== STAGE 1 ==================== -->
+      <div id="stab-1" class="stage-tab-content" style="display:block;">
+        <div style="max-width:960px;margin:2.5rem auto 0;display:grid;gap:2rem;">
+
+          <!-- INFOS GENERALES -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Informations generales</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Structure d'accueil</div>
+                <div style="font-weight:700;color:var(--text);">Mairie de Cayenne — Service Informatique</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Duree</div>
+                <div style="font-weight:700;color:var(--text);">5 semaines — juin/Juillet 2025</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Lieu</div>
+                <div style="font-weight:700;color:var(--text);">Cayenne, Guyane francaise</div>
+              </div>
+              <div>
+                
+              </div>
+            </div>
+          </div>
+
+          <!-- MISSIONS -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Missions realisees</div>
+            <div style="display:grid;gap:0.8rem;">
+              <div style="display:flex;gap:0.8rem;align-items:flex-start;padding:0.9rem 1rem;background:var(--card2);border-radius:var(--radius);border-left:3px solid var(--accent);">
+                <div><strong>Configuration et installation</strong>-4 switchs ont été configuré sur la duree du stage.</div>
+              </div>
+              <div style="display:flex;gap:0.8rem;align-items:flex-start;padding:0.9rem 1rem;background:var(--card2);border-radius:var(--radius);border-left:3px solid var(--accent);">
+                <div><strong> Câblage réseau</strong>- Brassage de baies informatiques.</div>
+              </div>
+              
+            </div>
+          </div>
+
+          <!-- PROJETS STAGE 1 -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Projets realises — Stage 1</div>
+            <div style="display:grid;gap:1.2rem;" id="projets-stage1">
+
+              <!-- PROJET S1-1 -->
+              <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;border-left:3px solid var(--accent);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+                  <div style="font-weight:800;font-size:1rem;color:var(--text);">Projet S1-1 — Iinstallation et maintenance du réseau</div>
+                  <span class="chip chip-teal">Maintenance</span>
+                </div>
+                </div>
+              </div>
+
+              <!-- PROJET S1-2 -->
+              <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;border-left:3px solid var(--accent2);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+                  <div style="font-weight:800;font-size:1rem;color:var(--text);">Projet S1-2 — Insfrastructure réseaux</div>
+                  <span class="chip chip-blue">Réseau</span>
+                </div>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.65;margin-bottom:0.8rem;">Réalisation de Schéma d'infrastructure du serveur VOIP .</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;">
+                  <span class="chip chip-blue">B2.2 — Visio</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                </div>
+              </div>
+                   <div>
+                    <a href="RAPPORT DE STAGE 1.pdf" download
+            style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+            onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--accent)';this.style.transform='none'"
+                  >
+            ↓ Télécharger le PDF
+          </a>
+                   </div>
+              </div>
+
+            </div><!-- end projets-stage1 -->
+          </div>
+
+<!-- ==================== STAGE 2 ==================== -->
+      <div id="stab-2" class="stage-tab-content" style="display:none;">
+        <div style="max-width:960px;margin:2.5rem auto 0;display:grid;gap:2rem;">
+          <!-- INFOS GENERALES -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Informations generales</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Structure d'accueil</div>
+                <div style="font-weight:700;color:var(--text);">Mairie de Cayenne- DSIN</div> 
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Duree</div>
+                <div style="font-weight:700;color:var(--text);">5 semaines — Janv/Fev 2026</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Lieu</div>
+                <div style="font-weight:700;color:var(--text);">Cayenne, Guyane francaise</div>
+              </div>
+              </div>
+              </div>
+
+                   <!-- MISSIONS -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Missions realisees</div>
+            <div style="display:grid;gap:0.8rem;">
+              <div style="display:flex;gap:0.8rem;align-items:flex-start;padding:0.9rem 1rem;background:var(--card2);border-radius:var(--radius);border-left:3px solid var(--accent2);">
+                <div><strong>IPBX 3CX :</strong> Déploiement d'un fond d'ecran sur tous les postes téléphoniques, création d'extensions SIP, configuration du répondeur automatique (IVR) et provisioning des telephones IP.</div>
+              </div>
+                </div>
+              </div>
+          </div>
+          </div>
+            
+
+          <!-- COMPETENCES BTS -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Competences BTS validees</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="chip chip-teal">B1.1 — Gestion du patrimoine</span>
+              <span class="chip chip-blue">B1.4 — Insfrastructure Réseaux/span>
+              <span class="chip chip-green">B3.2 — sécurisé des accès</span>
+            </div>
+          </div>
+
+          <!-- BILAN -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;">Bilan personnel</div>
+            <p style="color:#475569;line-height:1.75;">Ce stage m'a permis de mettre un pied dans le monde réel pour de nombreuse fois. J'ai réalisé que le quotidien d'un service informatique, c'est autant de la relation humaine que de la technique.On apprend vite a prioriser et a etre efficace.</p>
+          </div>
+                    </div>
+                  </div>
+                 
+           
+                </div>
+                
+                </div>
+              </div>
+
+        </div><!-- end max-width stage1 -->
+      </div><!-- end stab-1 -->
+
+      <!-- ==================== STAGE 2 ==================== -->
+      <div id="stab-2" class="stage-tab-content" style="display:none;">
+        <div style="max-width:960px;margin:2.5rem auto 0;display:grid;gap:2rem;">
+          <!-- INFOS GENERALES -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Informations generales</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Structure d'accueil</div>
+                <div style="font-weight:700;color:var(--text);">Mairie de Cayenne- DSIN</div> 
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Duree</div>
+                <div style="font-weight:700;color:var(--text);">5 semaines — Janv/Fev 2026</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;">Lieu</div>
+                <div style="font-weight:700;color:var(--text);">Cayenne, Guyane francaise</div>
+              </div>
+              <div>
+    
+              </div>
+            </div>
+          </div>
+
+
+          <!-- MISSIONS -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Missions realisees</div>
+            <div style="display:grid;gap:0.8rem;">
+              <div style="display:flex;gap:0.8rem;align-items:flex-start;padding:0.9rem 1rem;background:var(--card2);border-radius:var(--radius);border-left:3px solid var(--accent2);">
+                <div><strong>IPBX 3CX :</strong> Déploiement d'un fond d'ecran sur tous les postes téléphoniques, création d'extensions SIP, configuration du répondeur automatique (IVR) et provisioning des telephones IP.</div>
+              </div>
+              
+              </div>
+             
+            </div>
+          </div>
+
+          <!-- PROJETS STAGE 2 -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Projets realises — Stage 2</div>
+            <div style="display:grid;gap:1.2rem;" id="projets-stage2">
+
+              <!-- PROJET S2-1 : 3CX -->
+              <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;border-left:3px solid var(--accent);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+                  <div style="font-weight:800;font-size:1rem;color:var(--text);">Projet S2-1 — Deploiement IPBX 3CX en entreprise</div>
+                  <span class="chip chip-teal">Telephonie IP</span>
+                </div>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.65;margin-bottom:0.8rem;">Installation et configuration complète d'un serveur de téléphonie VoIP 3CX. Creation des comptes SIP, mise en place du repondeur automatique (IVR), configuration des transferts d'appels et provisioning des telephones IP directement depuis l'interface d'administration.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;">
+                  <span class="chip chip-teal">B1.1 — Gestion du patrimoine</span>
+                  <span class="chip chip-blue">B2.3 — Services telephoniques</span>
+                  <span class="chip chip-amber">B3.2 — Documentation technique</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <span class="chip chip-teal">3CX Server</span><span class="chip chip-teal">Protocole SIP</span>
+                  <span class="chip chip-blue">Windows Server</span><span class="chip chip-blue">IVR</span>
+                </div>
+              </div>
+
+              
+              <!-- PROJET S2-3 : VLAN -->
+              <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;border-left:3px solid var(--accent3);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+                  <div style="font-weight:800;font-size:1rem;color:var(--text);">Projet S2-3 — Segmentation VLAN et routage inter-VLAN</div>
+                  <span class="chip chip-amber">Réseaux</span>
+                </div>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.65;margin-bottom:0.8rem;">Configuration de la segmentation reseau par VLANs sur commutateurs manages Cisco/Aruba. Mise en place du routage inter-VLAN pour permettre la communication controlee entre segments tout en maintenant l'isolation de securite. Documentation du plan d'adressage.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;">
+                  <span class="chip chip-amber">B2.1 — Infrastructure reseau</span>
+                  <span class="chip chip-amber">B3.1 — Securite reseau</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <span class="chip chip-amber">VLAN</span><span class="chip chip-amber">Cisco / Aruba</span>
+                  <span class="chip chip-teal">Routage inter-VLAN</span>
+                </div>
+              </div>
+
+              
+                </div>
+              </div>
+
+            </div><!-- end projets-stage2 -->
+          </div><!-- end card projets2-->
+
+          <!-- COMPETENCES BTS -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.2rem;">Competences BTS validees</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="chip chip-teal">B1.2 — Gestion des configurations</span>
+              <span class="chip chip-blue">B2.3 — Services telephoniques</span>
+            </div>
+          </div>
+
+          <!-- BILAN -->
+          <div class="card reveal" style="padding:2rem;">
+            <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:700;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;">Bilan personnel</div>
+            <p style="color:#475569;line-height:1.75;">Ce deuxieme stage, c'etait une autre dimension. Travailler sur une infrastructure en production change tout — chaque modification a un impact reel. J'ai gagne en autonomie, en rigueur, et j'ai pu mettre en pratique des technologies que je ne connaissais que theoriquement. Le projet RADIUS/VPN reste ma plus belle realisation a ce jour.</p>
+          </div>
+          
+
+        </div><!-- end max-width stage2 -->
+      </div><!-- end stab-2 -->
+    
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: CERTIFICATS
+============================================================ */-->
+<div class="page" id="certificats">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Formations & Certifications</div>
+      <h2 class="sec-title">Mes <span class="hollow">Certificats</span></h2>
+      <p class="sec-desc">Les certifications que j'ai obtenues et celles sur lesquelles je travaille actuellement.</p>
+
+      <div id="certs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;">
+
+        <!-- CERTIFICAT PIX -->
+<div class="card reveal" style="padding:2rem;">
+
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;">
+
+    <div style="
+      width:50px;
+      height:50px;
+      background:rgba(124,58,237,0.08);
+      border:1px solid rgba(124,58,237,0.2);
+      border-radius:var(--radius);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;
+      color:#7c3aed;">
+      
+    </div>
+
+    <div>
+      <div style="
+        font-weight:800;
+        color:var(--text);
+        font-size:0.95rem;">
+       
+        Certification PIX
+
+      <div style=
+        font-size:0.75rem;
+        color:var(--muted);
+        font-family:var(--font-mono);>
+
+        Certification numérique — 2026
+      </div>
+    </div>
+
+  <p style="font-size:0.88rem; color:#475569; line-height:1.65;">
+
+    Validation des compétences numériques :
+    cybersécurité, protection des données,
+    environnement numérique, résolution de problèmes
+    techniques et maîtrise des outils digitaux.
+  </p>
+
+  <div style="margin-top:1rem;">
+    <span class="chip chip-green">
+      Certifié
+    </span>
+      </div>
+      <a href="certification-pix-.pdf" download
+            style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+            onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--accent)';this.style.transform='none'"
+          >
+            ↓ Télécharger le PDF
+          </a>
+     </div>
+    </div>
+    </div>
+    
+      <!-- CERT 2 -->
+     <div class="card reveal" style="padding:2rem;">
+
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;">
+
+    <!-- Icône -->
+    <div style="
+      width:50px;
+      height:50px;
+      background:rgba(37,99,235,0.08);
+      border:1px solid rgba(37,99,235,0.2);
+      border-radius:var(--radius);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;">
+      🛡️
+    </div>
+
+    <!-- Texte -->
+    <div>
+
+      <div style="
+        font-weight:800;
+        color:var(--text);
+        font-size:0.95rem;">
+        SecNumAcadémie
+      </div>
+
+      <div style="
+        font-size:0.75rem;
+        color:var(--muted);
+        font-family:var(--font-mono);">
+        Obtenu en 2026
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Description -->
+  <p style="
+    font-size:0.88rem;
+    color:#475569;
+    line-height:1.65;">
+
+    Certification de sensibilisation à la cybersécurité délivrée par l’ANSSI,
+    couvrant les bonnes pratiques de sécurité numérique, la protection des données
+    et les fondamentaux de la cybersécurité.
+
+  </p>
+
+  <!-- Badge -->
+  <div style="margin-top:1rem;">
+    <span class="chip chip-amber">
+      Obtenu
+    </span>
+  </div>
+
+  <!-- Bouton PDF -->
+  <div style="margin-top:1.5rem;">
+    <a href="ATTESTATION SECNUM.pdf" download
+      style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.5rem;background:var(--accent);color:#ffffff;font-weight:700;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:var(--radius);text-decoration:none;transition:background 0.2s,transform 0.2s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));"
+      onmouseover="this.style.background='#1d4ed8';this.style.transform='translateY(-2px)'"
+      onmouseout="this.style.background='var(--accent)';this.style.transform='none'">
+      ↓ Télécharger le PDF
+    </a>
+  </div>
+</div>  
+      
+      
+      </div>
+    </div>
+  </div>
+<div>
+</div>
+</div>
+<!-- ============================================================
+  PAGE: VEILLE
+============================================================ */ -->
+<div class="page" id="veille">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Veille Technologique &amp; Stratgique</div>
+      <h2 class="sec-title">Rester  la <span class="hollow">Pointe de l'IT</span></h2>
+      <p class="sec-desc">Suivi continu de l'actualité informatique et des évolutions des architectures. J'effectue mes recherches via des flux RSS, blogs spécialisésialiss (ANSSI, Le Monde Informatique) et podcasts.</p>
+
+      <div class="veille-filter" style="margin-top:2.5rem;">
+        <button class="vf-btn active" onclick="filterVeille(this,'all')">Tout</button>
+        <button class="vf-btn" onclick="filterVeille(this,'securite')"> Sécurité</button>
+        <button class="vf-btn" onclick="filterVeille(this,'reseau')"> Rseaux</button>
+        <button class="vf-btn" onclick="filterVeille(this,'cloud')"> Cloud / IaC</button>
+        <button class="vf-btn" onclick="filterVeille(this,'systeme')"> Systèmes</button>
+      </div>
+
+      <div class="veille-grid">
+
+        <!-- ARTICLE 1 -->
+        <div class="veille-card reveal" data-cat="securite">
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:#ef4444"> Scurit</div>
+              <div class="vc-title">L'architecture Zero Trust : Le paradigme moderne</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-section-title">Définition</div>
+            <div class="vc-def">Le Zero Trust est un modèle de sécurité reposant sur le principe "Ne jamais faire confiance, toujours vérifier". Contrairement au modèle primtrique classique, chaque accs est authentifi et autoris de faon stricte, qu'il provienne de l'intrieur ou de l'extrieur du rseau.</div>
+            <div class="vc-section-title">Avantages</div>
+            <ul class="vc-list avantages">
+              <li>Réduction drastique de la surface d'attaque en limitant les déplacements latraux</li>
+              <li>Adapté aux architectures hybrides (Cloud + On-premise)</li>
+              <li>Protection renforce grâce  la microsegmentation et au MFA</li>
+            </ul>
+            <div class="vc-section-title">Inconvénients</div>
+            <ul class="vc-list inconvenients">
+              <li>Complexité de déploiement et coté initial levé</li>
+              <li>Nécessite une refonte complète des accès existants</li>
+              <li>Peut impacter l'expérience utilisateur si mal configuré</li>
+            </ul>
+            
+          </div>
+          <div class="vc-footer">
+            <span>Février 2025</span>
+            <span class="vc-source">ANSSI  Cloudflare Blog</span>
+          </div>
+        </div>
+
+        <!-- ARTICLE 2 -->
+        <div class="veille-card reveal" data-cat="reseau">
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:var(--accent)"> Réseau</div>
+              <div class="vc-title">Wi-Fi 7 (802.11be) : Révolution des dbits sans fil</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-section-title">Définition</div>
+            <div class="vc-def">Le Wi-Fi 7 (norme IEEE 802.11be) est la dernière génération de communication sans fil, introduisant la technologie MLO (Multi-Link Operation) qui permet aux appareils de transmettre simultanment sur plusieurs frquences (2,4 GHz, 5 GHz et 6 GHz).</div>
+            <div class="vc-section-title">Avantages</div>
+            <ul class="vc-list avantages">
+              <li>Débits théoriques jusqu' 46 Gbps, bien supérieurs au Wi-Fi 6E</li>
+              <li>Latence ultra-réduite grâce au MLO, idéal pour la VoIP et la vidéoconférence</li>
+              <li>Meilleure gestion des environnements denses (open-space, amphithtres)</li>
+            </ul>
+            <div class="vc-section-title">Inconvénients</div>
+            <ul class="vc-list inconvenients">
+              <li>Equipements compatibles encore peu répandus et coûteux</li>
+              <li>Nécessite une infrastructure câble 10 GbE en amont</li>
+              <li>Consommation énergétique accrue des points d'accès</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem;">
+              <span class="chip chip-teal">Wi-Fi 7</span><span class="chip chip-teal">MLO</span>
+              <span class="chip chip-teal">802.11be</span>
+            </div>
+          </div>
+          <div class="vc-footer">
+            <span>Janvier 2025</span>
+            <span class="vc-source">Wi-Fi Alliance  ZDNet</span>
+          </div>
+        </div>
+
+        <!-- ARTICLE 3 -->
+        <div class="veille-card reveal" data-cat="cloud">
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:#4f46e5"> Cloud / IaC</div>
+              <div class="vc-title">L'essor des infrastructures Cloud Native &amp; K8s</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-section-title">Définition</div>
+            <div class="vc-def">Une infrastructure Cloud Native désigne une approche de conception d'applications basée sur des conteneurs, orchestrs par Kubernetes (K8s), tirant pleinement parti des ressources cloud lastiques pour automatiser le dploiement et la mise  l'chelle.</div>
+            <div class="vc-section-title">Avantages</div>
+            <ul class="vc-list avantages">
+              <li>Scalabilité automatique et haute disponibilité des services</li>
+              <li>Déploiements reproductibles et portables entre environnements</li>
+              <li>Accélération des cycles de livraison (CI/CD intégré)</li>
+            </ul>
+            <div class="vc-section-title">Inconvénients</div>
+            <ul class="vc-list inconvenients">
+              <li>Complexité opérationnelle de la sécurité des conteneurs</li>
+              <li>Dépendance potentielle aux fournisseurs cloud (vendor lock-in)</li>
+            </ul>
+          
+          </div>
+          
+          </div>
+        </div>
+
+        <!-- ARTICLE 4 -->
+        <div class="veille-card reveal" data-cat="securite">
+          <div class="vc-header">
+            <div>
+              <div class="vc-cat" style="color:#ef4444"> Scurit</div>
+              <div class="vc-title">Ransomware 2025 : Ciblage des hyperviseurs de prod</div>
+            </div>
+            
+          </div>
+          <div class="vc-body">
+            <div class="vc-section-title">Définition</div>
+            <div class="vc-def">Les ransomwares ciblant les hyperviseurs (VMware ESXi, Proxmox) sont des logiciels malveillants qui chiffrent directement les disques des machines virtuelles hberges, paralysant l'ensemble des services d'une organisation en une seule attaque.</div>
+            <div class="vc-section-title">Avantages (bonnes pratiques défensives)</div>
+            <ul class="vc-list avantages">
+              <li>La segmentation réseau (VLAN dédié admin) limite la propagation</li>
+              <li>Les sauvegardes hors-ligne (règle 3-2-1) garantissent la restauration</li>
+              <li>Le durcissement pfSense bloque les vecteurs d'attaque courants</li>
+            </ul>
+            <div class="vc-section-title">Inconvnients / Risques</div>
+            <ul class="vc-list inconvenients">
+              <li>Un hyperviseur compromis expose toutes les VMs simultanment</li>
+              <li>Les délais de chiffrement sont très courts (& lt; 1 heure)</li>
+              <li>La récupration sans sauvegarde est quasi-impossible</li>
+            </ul>
+          
+          </div>
+          <div class="vc-footer">
+            <span>Décembre 2024</span>
+            <span class="vc-source">CERT-FR  Bleeping Computer</span>
+          </div>
+        </div>
+
+        <!-- ARTICLE 5 -->
+        <div class="veille-card reveal" data-cat="systeme">
+          <div class="vc-header">
+            <div>
+          </div>
+             
+          </div>  
+          </div>
+        </div>
+
+      </div><!-- end grid -->
+
+      <!-- SOURCES DE VEILLE -->
+      <div style="margin-top:4rem;padding:2.2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow: 0 4px 10px rgba(0,0,0,0.01);" class="reveal">
+        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:1.5rem;font-family:var(--font-mono);color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;">// Mes Canaux de Veille Rguliers</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+          <span class="chip chip-teal"> ANSSI (Bulletins d'alerte)</span>
+          <span class="chip chip-teal"> CERT-FR</span>
+          <span class="chip chip-blue"> Le Monde Informatique</span>
+          <span class="chip chip-blue"> ZDNet FR</span>
+          <span class="chip chip-amber"> Bleeping Computer</span>
+          <span class="chip chip-green"> Darknet Diaries (Cyber-rcits)</span>
+    
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: RESSOURCES
+============================================================ */ -->
+<div class="page" id="ressources">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Ressources d'Apprentissage</div>
+      <h2 class="sec-title">Cours &amp; <span class="hollow">Ressources Vido</span></h2>
+      <p class="sec-desc">Les vidéos et ressources que j'ai trouvées vraiment utiles pour progresser en réseaux, systèmes et sécurité. Pas une liste exhaustive — juste ce qui m'a aid.</p>
+
+      <div class="veille-filter" style="margin-top:2.5rem;" id="res-filters">
+        <button class="vf-btn active" onclick="filterRes(this,'all')">Tout</button>
+        <button class="vf-btn" onclick="filterRes(this,'reseau')"> Réseaux</button>
+        <button class="vf-btn" onclick="filterRes(this,'systeme')"> Systèmes</button>
+        <button class="vf-btn" onclick="filterRes(this,'securite')"> Sécurité</button>
+        <button class="vf-btn" onclick="filterRes(this,'cloud')"> Cloud</button>
+        <button class="vf-btn" onclick="filterRes(this,'linux')"> Linux</button>
+      </div>
+
+      <div class="veille-grid" id="res-grid" style="margin-top:2rem;">
+
+        <!-- VIDEO 1 -->
+        <div class="veille-card reveal res-card" data-cat="reseau">
+          <div style="position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;" onclick="openVideo('https://www.youtube.com/embed/qiQR5rTSshw','Introduction aux Réseaux Informatiques')">
+            <img src="https://img.youtube.com/vi/qiQR5rTSshw/hqdefault.jpg" alt="Rseaux" style="width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+              <div style="width:52px;height:52px;background:rgba(37,99,235,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">&#9654;</div>
+            </div>
+            <div style="position:absolute;top:0.6rem;right:0.6rem;background:rgba(0,0,0,0.7);color:#fff;font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:2px;font-family:var(--font-mono);">YouTube</div>
+          </div>
+          <div class="vc-header" style="border-bottom:none;padding-bottom:0.5rem;">
+            <div>
+              <div class="vc-cat" style="color:var(--accent)"> Réseaux</div>
+              <div class="vc-title">Fondamentaux des Réseaux Informatiques</div>
+            </div>
+          </div>
+          <div class="vc-body" style="padding-top:0.5rem;">
+            <div class="vc-desc">Présentation claire et illustrée du modèle OSI, des protocoles TCP/IP, de l'adressage IP (IPv4) et du routage de base. Idéal pour consolider le socle rseau.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="chip chip-teal">TCP/IP</span><span class="chip chip-teal">OSI</span><span class="chip chip-teal">Débutant</span></div>
+          </div>
+          <div class="vc-footer">
+            <span>NetworkChuck  Vidéo</span>
+            <a href="" target="_blank" style="color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;">Ouvrir ↗</a>
+          </div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="veille-card reveal res-card" data-cat="linux">
+          <div style="position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;" onclick="openVideo('https://www.youtube.com/embed/ZtqBQ68cfJc','Linux pour dbutants')">
+            <img src="/hqdefault.jpg" alt="Linux" style="width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+              <div style="width:52px;height:52px;background:rgba(37,99,235,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">&#9654;</div>
+            </div>
+            <div style="position:absolute;top:0.6rem;right:0.6rem;background:rgba(0,0,0,0.7);color:#fff;font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:2px;font-family:var(--font-mono);">YouTube</div>
+          </div>
+          <div class="vc-header" style="border-bottom:none;padding-bottom:0.5rem;">
+            <div>
+              <div class="vc-cat" style="color:#16a34a"> Linux</div>
+              <div class="vc-title">Dcouvrir le Terminal Linux &amp; Commandes</div>
+            </div>
+          </div>
+          <div class="vc-body" style="padding-top:0.5rem;">
+            <div class="vc-desc">Prise en main complète du terminal Linux, apprentissage des commandes de base de manipulation de fichiers, de droits d'accès (chmod, chown) et scripts.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="chip chip-green">Linux Terminal</span><span class="chip chip-green">Bash</span><span class="chip chip-green">Intermdiaire</span></div>
+          </div>
+          <div class="vc-footer">
+            <span>TechWorld with Nana  Vido</span>
+            <a href="https://www.youtube.com/watch?v=ZtqBQ68cfJc" target="_blank" style="color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;">Ouvrir ↗</a>
+          </div>
+        </div>
+
+        <!-- VIDEO 3 -->
+        <div class="veille-card reveal res-card" data-cat="systeme">
+          <div style="position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;" onclick="openVideo('https://www.youtube.com/embed/85-bp7XxWDQ','Active Directory Windows Server')">
+            <img src="https://img.youtube.com/vi/85-bp7XxWDQ/hqdefault.jpg" alt="Windows Server" style="width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+              <div style="width:52px;height:52px;background:rgba(37,99,235,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">&#9654;</div>
+            </div>
+            <div style="position:absolute;top:0.6rem;right:0.6rem;background:rgba(0,0,0,0.7);color:#fff;font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:2px;font-family:var(--font-mono);">YouTube</div>
+          </div>
+          <div class="vc-header" style="border-bottom:none;padding-bottom:0.5rem;">
+            <div>
+              <div class="vc-cat" style="color:#2563eb"> Systmes</div>
+              <div class="vc-title">Windows Server : Configuration Active Directory</div>
+            </div>
+          </div>
+          <div class="vc-body" style="padding-top:0.5rem;">
+            <div class="vc-desc">Guide pratique pas à pas pour l'installation d'AD DS, la création d'arborescences d'Unités d'Organisation (OU), la gestion d'utilisateurs et l'application de GPOs.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="chip chip-blue">Windows Server</span><span class="chip chip-blue">GPO AD</span><span class="chip chip-blue">Avanc</span></div>
+          </div>
+          <div class="vc-footer">
+            <span>Savvy Nick  Vido</span>
+            <a href="https://www.youtube.com/watch?v=85-bp7XxWDQ" target="_blank" style="color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;">Ouvrir ↗</a>
+          </div>
+        </div>
+
+        <div class="card reveal" style="overflow:hidden;">
+          <div style="position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;" onclick="openVideo('https://www.youtube.com/embed/b1gjdDjBnb4','Ressource YouTube')">
+            <img src="https://img.youtube.com/vi/b1gjdDjBnb4/hqdefault.jpg" alt="Ressource" style="width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+              <div style="width:52px;height:52px;background:rgba(37,99,235,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">&#9654;</div>
+            </div>
+            <div style="position:absolute;top:0.6rem;right:0.6rem;background:rgba(0,0,0,0.7);color:#fff;font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:2px;font-family:var(--font-mono);">YouTube</div>
+          </div>
+          <div class="vc-header" style="border-bottom:none;padding-bottom:0.5rem;">
+            <div>
+              <div class="vc-cat" style="color:#2563eb">Système</div>
+              <div class="vc-title">Windows Server : de Zero à Hero</div>
+            </div>
+          </div>
+          <div class="vc-body" style="padding-top:0.5rem;">
+            <div class="vc-desc">It-connect.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="chip chip-blue">Vidéo</span></div>
+          </div>
+          <div class="vc-footer">
+            <span>YouTube  Vidéo</span>
+            <a href="https://youtu.be/b1gjdDjBnb4" target="_blank" rel="noopener" style="color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;">Ouvrir ↗</a>
+          </div>
+        </div>
+
+      </div><!-- end grid -->
+
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(15, 23, 42, 0.95);align-items:center;justify-content:center;padding:2rem;">
+  <div style="position:relative;width:100%;max-width:900px;">
+    <button onclick="closeVideo()" style="position:absolute;top:-2.5rem;right:0;background:none;border:none;color:#ffffff;font-size:1.1rem;cursor:pointer;font-family:var(--font-mono);font-weight:700;"> Fermer</button>
+    <div style="font-family:var(--font-mono);font-size:0.85rem;color:var(--accent);margin-bottom:0.8rem;font-weight:700;" id="video-title"></div>
+    <div style="aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,0.5);">
+      <iframe id="video-iframe" src="" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="width:100%;height:100%;"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+       PAGE: CONTACT
+============================================================ */ -->
+      <div class="page" id="contact">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Me Contacter</div>
+      <h2 class="sec-title">Collaborons <span class="hollow">Ensemble</span></h2>
+
+      <div class="contact-layout" style="margin-top:3.5rem;">
+
+        <!-- INFO LEFT -->
+        <div class="reveal">
+          <h3>Disponible et  l'écoute</h3>
+          <p style="margin-top:1rem;"> Si vous avez une question, une opportunité ou simplement envie d'échanger — n'hésitez pas, je réponds.</p>
+
+          <div class="contact-links" style="margin-top:2.5rem;">
+            <div class="contact-link-item">
+              
+              <div>
+                <div class="cl-label">Adresse Email</div>
+                <a href="https://mail.google.com/mail/u/0/" style="color:var(--accent)">henrydjoston88@gmail.com </a>
+              </div>
+            </div>
+            <div class="contact-link-item">
+              
+              <div>
+                <div class="cl-label">Localisation</div>
+                <div class="cl-val"> Guyane française</div>
+              </div>
+            </div>
+            <a href="https://linkedin.com/in/henrydjoston" target="_blank" rel="noopener" class="contact-link-item">
+              
+              <div>
+                <div class="cl-label">LinkedIn Professionnel</div>
+                <div class="cl-val" style="color:var(--accent2)">linkedin.com/in/henrydjoston</div>
+              </div>
+            </a>
+            
+              <div>
+                <div class="cl-label"></div>
+                
+              </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+<!-- ============================================================
+     PAGE COPILOT (SECRET PAGE)
+============================================================ -->
+<div class="page" id="copilot">
+  <div class="container">
+    <div class="section-wrap" style="padding-bottom:2rem;">
+      <div class="sec-eyebrow">Assistant Microsoft</div>
+      <h2 class="sec-title">Microsoft <span class="hollow">Copilot</span></h2>
+      <p class="sec-desc">Accédez  Microsoft Copilot pour vos recherches techniques, la rédaction et l'analyse réseaux/systèmes.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;padding-bottom:4rem;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.02);">
+        <div style="width:100%;aspect-ratio:16/9;background:var(--card2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;"><span style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:300;"><img src="Copilot_d.png" alt=""></span></div>
+        <h3 style="font-size:1.4rem;font-weight:800;margin-bottom:0.6rem;">Lancer Microsoft Copilot</h3>
+        <p style="color:var(--muted);max-width:560px;margin:0 auto 1.6rem;font-size:0.95rem;">
+          Copilot vous accompagne pour la rédaction technique, le dépannage Linux/Cisco, l'analyse de schémas réseau et la recherche en temps rel — directement sur la plateforme officielle Microsoft (chiffrement de bout en bout, aucune cél API expose ct client).
+        </p>
+        <a class="btn btn-primary" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.6rem;">
+          Ouvrir Copilot ↗
+        </a>
+      </div>   
+    </div>
+  </div>
+  </div>
+ </div>
+ </div>
+<!-- ============================================================
+     PAGE: MENTIONS LEGALES & RGPD
+============================================================ */ -->
+<div class="page" id="mentions-legales">
+  <div class="container">
+    <div class="section-wrap">
+      <div class="sec-eyebrow">Conformité</div>
+      <h2 class="sec-title">Mentions <span class="hollow">légales</span> & RGPD</h2>
+
+      <div style="max-width:800px;margin:3rem auto 0;display:grid;gap:1.8rem;">
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">1.Editeur du site</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            <strong>Henry D'joston</strong><br>
+            Étudiant en BTS SIO — Option SISR<br>
+            Email : <a href="mailto:azur82660@gmail.com" style="color:var(--accent)">azur82660@gmail.com</a><br>
+            Site personnel et portfolio professionnel, sans caractère commercial.
+          </p>
+        </div>
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">2. Hébergement</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            Ce site est hébergé par <strong>OVHcloud</strong> — SAS au capital de 10 174 560 € — RCS Lille Métropole 424 761 419 00045 — Siège social : 2 rue Kellermann, 59100 Roubaix, France.<br>
+            Site web : <a href="https://www.ovhcloud.com" target="_blank" rel="noopener" style="color:var(--accent)">www.ovhcloud.com</a><br>
+            Les donneés transitent via des connexions sécurises (HTTPS/TLS). Pour toute question relative  l'hébergement, contactez l'éditeur directement.
+          </p>
+        </div>
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">3. Données personnelles & RGPD</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;margin-bottom:1rem;">
+            Conformment au Réglement Général sur la Protéction des Données (RGPD — Réglement UE 2016/679) et  la loi Informatique et Libertés :
+          </p>
+          <ul style="color:var(--muted);line-height:1.8;font-size:0.95rem;padding-left:1.2rem;margin-bottom:1rem;">
+            <li><strong>Responsable du traitement :</strong> Henry D'joston</li>
+            <li><strong>Données collectés :</strong> Nom, prénom, adresse email, sujet et contenu du message — uniquement via le formulaire de contact (service Email).</li>
+            <li><strong>Finalité :</strong> Répondre aux demandes de contact professionnel ou technique.</li>
+            <li><strong>Base légale :</strong> Consentement explicite de l'utilisateur lors de l'envoi du formulaire.</li>
+            <li><strong>Dure de conservation :</strong> Les messages sont conservés 12 mois maximum, puis supprimés. Vous pouvez demander leur suppression  tout moment.</li>
+            <li><strong>Destinataires :</strong> Aucune donnée n'est revendue ni transmise  des tiers. Seul l'éditeur  peut accèder aux messages.</li>
+          </ul>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            <strong>Vos droits :</strong> accès, rectification, effacement, limitation du traitement, portabilité et opposition. Pour exercer ces droits, contactez l'diteur par email.
+          </p>
+        </div>
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">4. Cookies & traceurs</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            Ce site n'utilise <strong>aucun cookie de traçage ou de publicité</strong>. Seul un stockage local technique (localStorage) est utilisé pour mémoriser les messages de stage ct navigateur — ces donnes restent sur votre appareil et ne sont jamais transmises  un serveur externe. Aucun consentement cookie n'est donc requis.
+          </p>
+        </div>
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">5. Proprieté intellectuelle</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            L'ensemble des contenus présentés sur ce site (textes, images, code source, maquettes, documents) est la proprit exclusive de <strong>Henry D'joston</strong>, sauf mention contraire, et est protg par le droit d'auteur (Code de la Proprit Intellectuelle).<br><br>
+            <strong>Droits accords aux utilisateurs :</strong> La consultation et la lecture du contenu de ce site sont autorises  titre personnel et non commercial. Toute autre utilisation est strictement interdite, notamment :<br>
+            — la reproduction, copie ou duplication partielle ou totale du contenu ;<br>
+            — la modification, adaptation ;<br>
+            — la redistribution, diffusion ou publication sans autorisation crite pralable ;<br>
+            — l'utilisation  des fins commerciales.<br><br>
+            Pour toute demande d'autorisation, contactez l'éditeur par email.
+          </p>
+        </div>
+
+        <div class="reveal" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.8rem;color:var(--accent);">6. Liens externes</h3>
+          <p style="color:var(--muted);line-height:1.7;font-size:0.95rem;">
+            Les liens vers  LinkedIn, YouTube et Microsoft Copilot renvoient vers des sites tiers dont les politiques de confidentialité sont indpendantes de ce portfolio.
+          </p>
+        </div>
+        </div>
+      </div>
+    </div>
+
+<style>
+/* COPILOT PAGE STYLING (compat anciens noms .ia-*) */
+.ia-tool-btn {
+  display:flex;align-items:center;gap:0.8rem;
+  padding:0.85rem 1rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--text);
+  transition:all 0.2s;text-align:left;width:100%;
+  cursor:pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+}
+.ia-tool-btn:hover { border-color:rgba(37, 99, 235, 0.25);background:rgba(37, 99, 235, 0.02); }
+.ia-tool-btn.active { border-color:var(--accent);background:rgba(37, 99, 235, 0.06);color:var(--accent); }
+
+.ia-msg { display:flex;gap:0.8rem;align-items:flex-start;animation:fadeSlide 0.3s ease both; }
+.ia-msg.ia-user { flex-direction:row-reverse; }
+.ia-avatar {
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;font-weight:800;flex-shrink:0;
+}
+.ia-bot .ia-avatar { background:rgba(37, 99, 235, 0.08);border:1px solid rgba(37, 99, 235, 0.2);color:var(--accent); }
+.ia-user .ia-avatar { background:rgba(79, 70, 229, 0.1);border:1px solid rgba(79, 70, 229, 0.2);color:var(--accent2); }
+.ia-bubble {
+  max-width:80%;padding:0.9rem 1.15rem;
+  border-radius:var(--radius);line-height:1.65;font-size:0.9rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.015);
+}
+.ia-bot .ia-bubble { background:#ffffff;border:1px solid var(--border);color:var(--text); }
+.ia-user .ia-bubble { background:rgba(79, 70, 229, 0.07);border:1px solid rgba(79, 70, 229, 0.15);color:var(--text); }
+.ia-bubble pre { background:#090d16;color:#e2e8f0;padding:0.8rem;border-radius:4px;overflow-x:auto;font-family:var(--font-mono);font-size:0.78rem;margin-top:0.6rem;white-space:pre-wrap;border: 1px solid rgba(255,255,255,0.05); }
+.ia-bubble strong { color:var(--accent);font-weight:700; }
+.ia-typing { display:flex;gap:4px;padding:0.9rem 1.1rem;background:#ffffff;border:1px solid var(--border);border-radius:var(--radius); }
+.ia-typing span { width:7px;height:7px;background:var(--accent);border-radius:50%;animation:typingDot 1.2s infinite; }
+.ia-typing span:nth-child(2){animation-delay:0.2s;}
+.ia-typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:0.4;}30%{transform:translateY(-6px);opacity:1;}}
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-copy"> 2025-2026 —  BTS SIO SISR </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/henrydjoston" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:azur82660@gmail.com">Contact</a>
+      <a href="#" onclick="showPage('mentions-legales')">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ */ -->
+<script>
+// ---- SYSTEM CURSOR ----
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+animRing();
+document.querySelectorAll('a,button,.vf-btn,.skill-tab,.ia-tool-btn,#ia-dropzone').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='50px';ring.style.height='50px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+});
+
+// ---- BACKGROUND INDIGO NETWORK PARTICLES ----
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-0.5)*0.25;this.vy=(Math.random()-0.5)*0.25;this.r=Math.random()*1.2+0.3;this.alpha=Math.random()*0.4+0.1;}
+  update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(79, 70, 229,${this.alpha})`;ctx.fill();}
+}
+for(let i=0;i<65;i++)particles.push(new Particle());
+function drawConnections(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ctx.strokeStyle=`rgba(79, 70, 229,${0.06*(1-d/120)})`;ctx.lineWidth=0.5;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}
+    }
+  }
+}
+function loop(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update();p.draw();});drawConnections();requestAnimationFrame(loop);}
+loop();
+
+// ---- NAVIGATION SYSTEM ----
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById(id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  const link=document.querySelector(`[data-page="${id}"]`);
+  if(link)link.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  setTimeout(triggerReveal,80);
+  if(id==='skills')setTimeout(animateBars,150);
+  return false;
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();const page=a.dataset.page;if(page)showPage(page);});
+});
+document.getElementById('menuToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ---- INTERSECTION REVEAL ----
+function triggerReveal(){
+  const reveals=document.querySelectorAll('.page.active .reveal');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){e.target.style.transitionDelay=(i*0.06)+'s';e.target.classList.add('in');}
+    });
+  },{threshold:0.05});
+  reveals.forEach(r=>{if(!r.classList.contains('in'))io.observe(r);});
+}
+triggerReveal();
+
+// ---- SKILL FILL BARS ----
+function animateBars(){
+  document.querySelectorAll('#skills .sb-bar-fill, #skills .radar-fill').forEach(bar=>{
+    bar.style.width=(bar.dataset.w||0)+'%';
+  });
+}
+
+// ---- SKILLS TAB INTERFACE ----
+function switchTab(btn,tabId){
+  document.querySelectorAll('.skill-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.skill-tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+  setTimeout(()=>{animateBars();triggerReveal();},50);
+}
+
+// ---- AJOUTER UN PROJET ----
+function addProjetCard(){
+  const titre = document.getElementById('proj-titre').value.trim();
+  const desc  = document.getElementById('proj-desc').value.trim();
+  const cat   = document.getElementById('proj-cat').value;
+  const comp  = document.getElementById('proj-competences').value.trim();
+  const tech  = document.getElementById('proj-tech').value.trim();
+  const periode = document.getElementById('proj-periode').value.trim();
+
+  if(!titre || !desc){ showToast('error','Titre et description requis.'); return; }
+
+  const catLabels = {telephonie:' Tlphonie IP', systeme:' Systmes', reseau:' Rseaux', securite:' Scurit'};
+  const catColors = {telephonie:'var(--accent)', systeme:'#2563eb', reseau:'#0d9488', securite:'#ef4444'};
+  const catChipClass = {telephonie:'chip-blue', systeme:'chip-blue', reseau:'chip-teal', securite:'chip-red'};
+
+  const grid = document.getElementById('projets-grid');
+  const num  = grid.querySelectorAll('.projet-card').length + 1;
+
+  const compChips = comp ? comp.split(',').map(c=>`<span class="chip chip-teal">${c.trim()}</span>`).join('') : '';
+  const techChips = tech ? tech.split(',').map(t=>`<span class="chip ${catChipClass[cat]}">${t.trim()}</span>`).join('') : '';
+
+  const div = document.createElement('div');
+  div.className = 'veille-card reveal projet-card';
+  div.dataset.cat = cat;
+  div.innerHTML = `
+    <div style="width:100%;aspect-ratio:16/9;background:var(--card2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;"><span style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:600;">📷 Image à ajouter</span></div>
+    <div class="vc-header">
+      <div>
+        <div class="vc-cat" style="color:${catColors[cat]}">${catLabels[cat]}</div>
+        <div class="vc-title">Projet ${num} — ${escHtml(titre)}</div>
+      </div>
+      
+    </div>
+    <div class="vc-body">
+      <div class="vc-desc">${escHtml(desc)}</div>
+      ${compChips ? `<div style="margin-bottom:1rem;"><div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Compétences BTS Valides</div><div style="display:flex;flex-wrap:wrap;gap:0.4rem;">${compChips}</div></div>` : ''}
+      ${techChips ? `<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">${techChips}</div>` : ''}
+    </div>
+    <div class="vc-footer">
+      <span>${escHtml(periode) || 'Projet personnel'}</span>
+    </div>`;
+  grid.appendChild(div);
+  setTimeout(()=>div.classList.add('in'),50);
+
+  document.getElementById('proj-titre').value='';
+  document.getElementById('proj-desc').value='';
+  document.getElementById('proj-competences').value='';
+  document.getElementById('proj-tech').value='';
+  document.getElementById('proj-periode').value='';
+  showToast('success','Projet ajout ');
+}
+
+// ---- AJOUTER UN CERTIFICAT ----
+function addCertCard(){
+  const nom    = document.getElementById('cert-nom').value.trim();
+  const org    = document.getElementById('cert-org').value.trim();
+  const statut = document.getElementById('cert-statut').value;
+  const annee  = document.getElementById('cert-annee').value.trim();
+  const desc   = document.getElementById('cert-desc').value.trim();
+
+  if(!nom){ showToast('error','Nom du certificat requis.'); return; }
+
+  const statutLabels = {obtenu:' Obtenu', cours:' En cours', prep:' En prparation'};
+  const statutChips  = {obtenu:'chip-green', cours:'chip-blue', prep:'chip-amber'};
+
+  const grid = document.getElementById('certs-grid');
+  const div  = document.createElement('div');
+  div.className = 'card reveal';
+  div.style.padding = '2rem';
+  div.innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;">
+      <div style="width:50px;height:50px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;"></div>
+      <div>
+        <div style="font-weight:800;color:var(--text);font-size:0.95rem;">${escHtml(nom)}</div>
+        <div style="font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);">${escHtml(org)}${annee ? '  '+escHtml(annee) : ''}</div>
+      </div>
+    </div>
+    ${desc ? `<p style="font-size:0.88rem;color:#475569;line-height:1.65;">${escHtml(desc)}</p>` : ''}
+    <div style="margin-top:1rem;"><span class="chip ${statutChips[statut]}">${statutLabels[statut]}</span></div>`;
+  grid.appendChild(div);
+  setTimeout(()=>div.classList.add('in'),50);
+
+  document.getElementById('cert-nom').value='';
+  document.getElementById('cert-org').value='';
+  document.getElementById('cert-annee').value='';
+  document.getElementById('cert-desc').value='';
+  showToast('success','Certificat ajout ');
+}
+
+// ---- PROJET LIST FILTERS ----
+function filterProjet(btn,cat){
+  document.querySelectorAll('#projects .vf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.projet-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// ---- VEILLE TECHNOLOGY FILTERS ----
+function filterVeille(btn,cat){
+  document.querySelectorAll('.vf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.veille-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';
+  });
+}
+
+// ---- LOCAL MESSAGES LOCALSTORAGE DATABASE ----
+const DB_KEY='sisr_portfolio_messages';
+function getMessages(){
+  try{return JSON.parse(localStorage.getItem(DB_KEY))||[];}catch{return[];}
+}
+function saveMessages(msgs){
+  try{localStorage.setItem(DB_KEY,JSON.stringify(msgs));}catch{}
+}
+function escHtml(str){
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function renderDB(){
+  const msgs=getMessages();
+  const count=document.getElementById('db-count');
+  const content=document.getElementById('db-content');
+  if(count)count.textContent=`${msgs.length} entre(s)`;
+  if(!content)return;
+  if(msgs.length===0){
+    content.innerHTML=`<div class="db-empty">Aucun message pour l'instant. Envoyez un message test ci-dessus !</div>`;
+    return;
+  }
+  const colors={'info-technique':'chip-teal','emploi':'chip-amber','autre':'chip-blue'};
+  const labels={'info-technique':'Tech Info','emploi':'Alternance','autre':'Autre'};
+  
+  content.innerHTML=`
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Expditeur</th>
+          <th>Email</th>
+          <th>Sujet</th>
+          <th>Contenu Message</th>
+          <th>Horodatage</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${msgs.map((m,i)=>`
+          <tr>
+            <td style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;">${String(i+1).padStart(3,'0')}</td>
+            <td class="td-name">${escHtml(m.prenom)} ${escHtml(m.nom)}</td>
+            <td><a href="mailto:${escHtml(m.email)}" style="color:var(--accent2);font-weight:600;">${escHtml(m.email)}</a></td>
+            <td><span class="badge-sujet chip ${colors[m.sujet]||'chip-blue'}">${labels[m.sujet]||'—'}</span></td>
+            <td class="td-msg" title="${escHtml(m.message)}">${escHtml(m.message)}</td>
+            <td style="font-family:var(--font-mono);font-size:0.72rem;white-space:nowrap;">${m.date}</td>
+            <td><button onclick="deleteMsg(${i})" style="background:rgba(239,68,68,0.06);color:#ef4444;border:1px solid rgba(239,68,68,0.18);padding:0.25rem 0.5rem;font-size:0.7rem;font-family:var(--font-mono);border-radius:4px;cursor:pointer;"></button></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>`;
+}
+function deleteMsg(idx){
+  const msgs=getMessages();
+  msgs.splice(idx,1);
+  saveMessages(msgs);
+  renderDB();
+}
+function clearDB(){
+  if(confirm('Vider l\'intgralit des messages de la base locale ?')){
+    saveMessages([]);
+    renderDB();
+    showToast('success','Table de messages vide de la base locale.');
+  }
+}
+function submitForm(){
+  const nom=document.getElementById('f-nom').value.trim();
+  const prenom=document.getElementById('f-prenom').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const sujet=document.getElementById('f-sujet').value;
+  const message=document.getElementById('f-message').value.trim();
+
+  if(!nom||!prenom||!email||!sujet||!message){
+    showToast('error','Champs obligatoires (*) manquants.');
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showToast('error','Adresse email incorrecte.');
+    return;
+  }
+
+  const now=new Date();
+  const date=`${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+  const msgs=getMessages();
+  msgs.unshift({nom,prenom,email,sujet,message,date});
+  saveMessages(msgs);
+  renderDB();
+
+  // Reset inputs
+  ['f-nom','f-prenom','f-email','f-message'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-sujet').value='';
+
+  showToast('success',` Message insr dans le serveur local !`);
+}
+
+function showToast(type,msg){
+  const toast=document.getElementById('toast');
+  const toastMsg=document.getElementById('toast-msg');
+  toast.className=`toast ${type==='success'?'toast-success':'toast-error'}`;
+  toastMsg.textContent=msg;
+  toast.style.display='flex';
+  
+  // Animate toast entry
+  setTimeout(() => toast.classList.add('show'), 50);
+  
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>{
+    toast.classList.remove('show');
+    setTimeout(() => toast.style.display='none', 400);
+  },4000);
+}
+
+// ---- RESSOURCES & LEARNING UTILITIES ----
+function filterRes(btn,cat){
+  document.querySelectorAll('#res-filters .vf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.res-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.dataset.cat===cat)?'block':'none';
+  });
+}
+function openVideo(url,title){
+  const modal=document.getElementById('video-modal');
+  document.getElementById('video-iframe').src=url+'?autoplay=1';
+  document.getElementById('video-title').textContent=' '+title;
+  modal.style.display='flex';
+}
+function closeVideo(){
+  document.getElementById('video-modal').style.display='none';
+  document.getElementById('video-iframe').src='';
+}
+document.getElementById('video-modal').addEventListener('click',function(e){
+  if(e.target===this)closeVideo();
+});
+
+function addResCard(){
+  const title=document.getElementById('res-title').value.trim();
+  const url=document.getElementById('res-url').value.trim();
+  const cat=document.getElementById('res-cat').value;
+  if(!title||!url){showToast('error','Titre et URL requis.');return;}
+
+  const catLabels={reseau:' Rseaux',systeme:' Systmes',securite:' Scurit',cloud:' Cloud',linux:' Linux'};
+  const catColors={reseau:'var(--accent)',systeme:'#2563eb',securite:'#ef4444',cloud:'#d97706',linux:'#16a34a'};
+  const catChip={reseau:'chip-teal',systeme:'chip-blue',securite:'chip-red',cloud:'chip-amber',linux:'chip-green'};
+
+  const ytMatch=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  const thumb=ytMatch?`https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`:null;
+  const embedUrl=ytMatch?`https://www.youtube.com/embed/${ytMatch[1]}`:null;
+
+  const grid=document.getElementById('res-grid');
+  const div=document.createElement('div');
+  div.className='veille-card reveal res-card';
+  div.dataset.cat=cat;
+  div.innerHTML=`
+    ${thumb
+      ? `<div style="position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;cursor:pointer;" onclick="openVideo('${embedUrl}','${escHtml(title)}')">
+           <img src="${thumb}" alt="${escHtml(title)}" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+           <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+             <div style="width:52px;height:52px;background:rgba(37,99,235,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;">&#9654;</div>
+           </div>
+         </div>`
+      : `<div style="width:100%;aspect-ratio:16/9;background:var(--card2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;"><span style="color:var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:600;">📷 Image à ajouter</span></div>`
+    }
+    <div class="vc-header" style="border-bottom:none;padding-bottom:0.5rem;">
+      <div>
+        <div class="vc-cat" style="color:${catColors[cat]}">${catLabels[cat]}</div>
+        <div class="vc-title">${escHtml(title)}</div>
+      </div>
+    </div>
+    <div class="vc-body" style="padding-top:0;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;"><span class="chip ${catChip[cat]}">${catLabels[cat]}</span><span class="chip chip-teal">Ajout</span></div>
+    </div>
+    <div class="vc-footer">
+      <span>Ressource ajoute</span>
+      <div style="display:flex;gap:0.6rem;align-items:center;">
+        <a href="${escHtml(url)}" target="_blank" style="color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;">Ouvrir ↗</a>
+        <button onclick="this.closest('.res-card').remove();showToast('success','Ressource supprime ');" style="background:rgba(239,68,68,0.06);color:#ef4444;border:1px solid rgba(239,68,68,0.18);padding:0.25rem 0.6rem;font-size:0.7rem;font-family:var(--font-mono);border-radius:4px;cursor:pointer;"> Supprimer</button>
+      </div>
+    </div>`;
+  grid.insertBefore(div,grid.firstChild);
+  setTimeout(()=>div.classList.add('in'),50);
+
+  document.getElementById('res-title').value='';
+  document.getElementById('res-url').value='';
+  showToast('success','Lien d\'apprentissage ajout ');
+}
+
+// ---- CLAUDE IA ASSISTANT LOGIC (PORTFOLIO INTEGRATED) ----
+let iaCurrentTool='chat';
+let iaFileData=null;
+let iaFileType=null;
+let iaFileName=null;
+let iaHistory=[];
+
+const iaModeLabels={
+  chat:    ' Mode : Discussion Libre — Posez vos questions d\'administration réseau',
+  doc:     ' Mode : Analyse Documentaire — Chargez un document d\'études',
+  img:     ' Mode : Analyse de Topologie / Schma — Chargez une image',
+};
+
+function setIATool(tool){
+  iaCurrentTool=tool;
+  iaFileData=null;iaFileType=null;iaFileName=null;
+  document.querySelectorAll('.ia-tool-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tool-'+tool).classList.add('active');
+  document.getElementById('ia-mode-label').textContent=iaModeLabels[tool];
+
+  const uploadZone=document.getElementById('ia-upload-zone');
+  const icon=document.getElementById('ia-upload-icon');
+  const label=document.getElementById('ia-upload-label');
+  const types=document.getElementById('ia-upload-types');
+  const fileInput=document.getElementById('ia-file-input');
+
+  if(tool==='doc'){
+    uploadZone.style.display='block';
+    icon.textContent='';
+    label.textContent='Cliquez ou glissez un fichier texte ou PDF ici';
+    types.textContent='Fichiers PDF, TXT, CSV, MD';
+    fileInput.accept='.pdf,.txt,.md,.csv';
+    document.getElementById('ia-file-preview').style.display='none';
+  }else if(tool==='img'){
+    uploadZone.style.display='block';
+    icon.textContent='';
+    label.textContent='Glissez votre capture d\'cran de topologie ici';
+    types.textContent='Fichiers PNG, JPG, JPEG, WEBP';
+    fileInput.accept='.jpg,.jpeg,.png,.gif,.webp';
+    document.getElementById('ia-file-preview').style.display='none';
+  }else{
+    uploadZone.style.display='none';
+  }
+}
+
+function handleIAFile(files){
+  if(!files||!files.length)return;
+  const file=files[0];
+  iaFileName=file.name;
+  const preview=document.getElementById('ia-file-preview');
+
+  const reader=new FileReader();
+  if(file.type.startsWith('image/')){
+    reader.onload=e=>{
+      iaFileData=e.target.result;
+      iaFileType='image';
+      preview.style.display='block';
+      preview.innerHTML=`<div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;">
+        <img src="${iaFileData}" style="height:50px;width:70px;object-fit:cover;border-radius:2px;">
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text);">${escHtml(file.name)}</div>
+          <div style="font-size:0.7rem;color:#16a34a;"> Image charge pour traitement</div>
+        </div>
+      </div>`;
+      addBotMessage(` Topologie/Schma **${escHtml(file.name)}** charg avec succs. Quelle est votre question technique ?`);
+    };
+    reader.readAsDataURL(file);
+  }else{
+    reader.onload=e=>{
+      iaFileData=e.target.result;
+      iaFileType='text';
+      preview.style.display='block';
+      preview.innerHTML=`<div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;">
+        <span style="font-size:1.5rem;"></span>
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text);">${escHtml(file.name)}</div>
+          <div style="font-size:0.7rem;color:#16a34a;"> Document charg (${(file.size/1024).toFixed(1)} Ko)</div>
+        </div>
+      </div>`;
+      addBotMessage(` Livrable **${escHtml(file.name)}** charg. Posez-moi vos questions dessus (synthse, explications, recherche de lignes) !`);
+    };
+    if(file.name.endsWith('.pdf')){
+      reader.onload=e=>{
+        iaFileData=e.target.result;
+        iaFileType='pdf';
+        preview.style.display='block';
+        preview.innerHTML=`<div style="display:flex;align-items:center;gap:0.8rem;padding:0.6rem;background:var(--bg);border:1px solid var(--border);border-radius:4px;">
+          <span style="font-size:1.5rem;"></span>
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--text);">${escHtml(file.name)}</div>
+            <div style="font-size:0.7rem;color:#16a34a;"> PDF charg (${(file.size/1024).toFixed(1)} Ko)</div>
+          </div>
+        </div>`;
+        addBotMessage(` Rapport d'infrastructure PDF **${escHtml(file.name)}** prt  tre analys par l'IA.`);
+      };
+      reader.readAsDataURL(file);
+    }else{
+      reader.readAsText(file);
+    }
+  }
+}
+
+function addBotMessage(text){
+  const msgs=document.getElementById('ia-messages');
+  const div=document.createElement('div');
+  div.className='ia-msg ia-bot';
+  div.innerHTML=`<div class="ia-avatar"></div><div class="ia-bubble">${formatIAText(text)}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function addUserMessage(text){
+  const msgs=document.getElementById('ia-messages');
+  const div=document.createElement('div');
+  div.className='ia-msg ia-user';
+  div.innerHTML=`<div class="ia-avatar"></div><div class="ia-bubble">${escHtml(text)}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(){
+  const msgs=document.getElementById('ia-messages');
+  const div=document.createElement('div');
+  div.className='ia-msg ia-bot';
+  div.id='ia-typing-indicator';
+  div.innerHTML=`<div class="ia-avatar"></div><div class="ia-typing"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){
+  const indicator=document.getElementById('ia-typing-indicator');
+  if(indicator)indicator.remove();
+}
+function formatIAText(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="background:rgba(37,99,235,0.08);color:var(--accent);padding:0.1rem 0.4rem;border-radius:2px;font-family:var(--font-mono);font-size:0.82rem;">$1</code>')
+    .replace(/\n/g, '<br>');
+}
+
+// ---- GOOGLE SEARCH TOGGLE ----
+let iaGoogleEnabled=false;
+function toggleGoogleSearch(){
+  iaGoogleEnabled=!iaGoogleEnabled;
+  const btn=document.getElementById('google-toggle');
+  const label=document.getElementById('google-toggle-label');
+  if(iaGoogleEnabled){
+    btn.style.background='rgba(37,99,235,0.08)';
+    btn.style.borderColor='rgba(37,99,235,0.3)';
+    btn.style.color='var(--accent)';
+    label.textContent='Recherche ON';
+    addBotMessage(' **Recherche Google en ligne activée** — J\'effectuerai des requêtes de recherche web pour toutes vos questions complexes en temps réel.');
+  }else{
+    btn.style.background='rgba(15, 23, 42, 0.03)';
+    btn.style.borderColor='var(--border)';
+    btn.style.color='var(--muted)';
+    label.textContent='Recherche OFF';
+    addBotMessage(' Recherche Google en temps réel désactivée.');
+  }
+}
+
+async function sendIAMessage(){
+  const input=document.getElementById('ia-input');
+  const userText=input.value.trim();
+  if(!userText)return;
+
+  input.value='';
+  addUserMessage(userText);
+  showTyping();
+  document.getElementById('ia-send-btn').disabled=true;
+
+  try {
+    const systemPrompts={
+      chat: "Tu es un ingénieur système et réseau expert assistant l'étudiant Henry D'joston. Tu réponds en français, de façon claire, didactique et technique.",
+      doc: "Tu es un assistant technique d'analyse de documents. Analyse précisément le document ou code fourni pour répondre à la requête de l'étudiant.",
+      img: "Tu es un expert d'analyse de captures d'écran et de topologies réseau. Décris, interprète et résous les problèmes visibles sur l'image."
+    };
+
+    const messages=[];
+    if(iaFileData && iaCurrentTool==='doc'){
+      if(iaFileType==='pdf'){
+        const base64=iaFileData.split(',')[1];
+        messages.push({ role:'user', content:[
+          { type:'document', source:{ type:'base64', media_type:'application/pdf', data:base64 } },
+          { type:'text', text: userText }
+        ]});
+      } else {
+        messages.push({ role:'user', content:`Voici le contenu du fichier "${iaFileName}" :\n\n${iaFileData}\n\n---\nQuestion/instruction : ${userText}` });
+      }
+    } else if(iaFileData && iaCurrentTool==='img') {
+      const base64=iaFileData.split(',')[1];
+      const mime=iaFileData.split(';')[0].split(':')[1];
+      messages.push({ role:'user', content:[
+        { type:'image', source:{ type:'base64', media_type:mime, data:base64 } },
+        { type:'text', text: userText }
+      ]});
+    } else {
+      iaHistory.forEach(h=>messages.push(h));
+      messages.push({ role:'user', content: userText });
+    }
+
+    const requestBody={
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1500,
+      system: systemPrompts[iaCurrentTool]||systemPrompts.chat,
+      messages: messages
+    };
+
+    if(iaGoogleEnabled && iaCurrentTool==='chat'){
+      requestBody.tools=[{ type:'web_search_20250305', name:'web_search' }];
+    }
+
+    // Sécurité : aucun appel  une API tierce depuis le navigateur (pas de cl API exposable).
+    // L'assistant est désormais Microsoft Copilot, intgr via iframe officielle.
+    const response = { ok: false, json: async () => ({ error: { message: 'Utilisez Microsoft Copilot ci-dessus.' } }) };
+
+    const data=await response.json();
+    removeTyping();
+
+    if(data.content && data.content.length){
+      let replyText='';
+      data.content.forEach(b=>{
+        if(b.type==='text') replyText += b.text;
+      });
+
+      if(iaGoogleEnabled && data.content.some(b=>b.type==='tool_use')){
+        replyText = ' *Recherche Google effectuée pour ce résultat*\n\n' + replyText;
+      }
+
+      replyText=replyText.trim();
+      if(replyText){
+        addBotMessage(replyText);
+        if(iaCurrentTool==='chat'){
+          iaHistory.push({role:'user',content:userText});
+          iaHistory.push({role:'assistant',content:replyText});
+          if(iaHistory.length>16) iaHistory=iaHistory.slice(-16);
+        }
+      } else {
+        addBotMessage(' Aucune réponse formulée. Veuillez reformuler votre question.');
+      }
+    } else if(data.error) {
+      addBotMessage(` Erreur de traitement API : ${data.error.message}`);
+    } else {
+      addBotMessage(' Serveur IA non disponible.');
+    }
+  } catch(err) {
+    removeTyping();
+    addBotMessage(' **Erreur de connexion.** Assurez-vous d\'être connecté à internet et que votre clé d\'API Claude Anthropic est bien configurée pour votre session.');
+  }
+
+  document.getElementById('ia-send-btn').disabled=false;
+  document.getElementById('ia-messages').scrollTop=99999;
+}
+
+function clearIAChat(){
+  iaHistory=[];
+  iaFileData=null;iaFileType=null;iaFileName=null;
+  document.getElementById('ia-messages').innerHTML=`
+    <div class="ia-msg ia-bot">
+      <div class="ia-avatar"></div>
+      <div class="ia-bubble">Console d'historique IA effacée. Comment puis-je vous aider ?</div>
+    </div>`;
+  document.getElementById('ia-file-preview').style.display='none';
+}
+
+// ---- IA SECRET ACCESS MECHANISM ----
+let logoCount=0;
+let logoTimer=null;
+document.querySelector('.nav-logo').addEventListener('click',()=>{
+  logoCount++;
+  clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>{
+    if(logoCount>=3) unlockExplorer();
+    logoCount=0;
+  },600);
+});
+
+let keyBuffer='';
+document.addEventListener('keydown',e=>{
+  keyBuffer += e.key.toLowerCase();
+  if(keyBuffer.length>3) keyBuffer=keyBuffer.slice(-3);
+  if(keyBuffer==='exp'){
+    unlockExplorer();
+    keyBuffer='';
+  }
+});
+function unlockExplorer(){
+  showPage('copilot');
+  showToast('success','Microsoft Copilot déverrouillé');
+}
+
+
+// ---- STAGE TABS ----
+function switchStageTab(btn, tabId) {
+  document.querySelectorAll('#stages .skill-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.stage-tab-content').forEach(t => { t.style.display = 'none'; });
+  btn.classList.add('active');
+  var tab = document.getElementById(tabId);
+  if (tab) { tab.style.display = 'block'; setTimeout(triggerReveal, 80); }
+}
+
+// ---- PDF UPLOAD POUR STAGES ----
+function handleStagePdf(input, infoId, viewId, label) {
+  var file = input.files[0];
+  if (!file) return;
+  // Forcer le type MIME application/pdf pour éviter que le navigateur ouvre le fichier comme HTML
+  var blob = file.slice(0, file.size, 'application/pdf');
+  var url = URL.createObjectURL(blob);
+  var info = document.getElementById(infoId);
+  var view = document.getElementById(viewId);
+  if (info) info.textContent = file.name + ' (' + (file.size/1024).toFixed(1) + ' Ko)';
+  if (info) info.style.color = '#16a34a';
+  if (view) {
+    view.style.display = 'block';
+    view.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;padding:0.7rem 1rem;background:rgba(22,163,74,0.04);border:1px solid rgba(22,163,74,0.2);border-radius:4px;gap:1rem;margin-bottom:0.8rem;">' +
+        '<div style="display:flex;align-items:center;gap:0.6rem;">' +
+          '<div style="width:30px;height:30px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.55rem;font-weight:900;color:#ef4444;">PDF</div>' +
+          '<div style="font-size:0.82rem;font-weight:600;color:var(--text);">' + escHtml(file.name) + '</div>' +
+        '</div>' +
+        '<a href="' + url + '" download="' + escHtml(file.name) + '" style="padding:0.3rem 0.8rem;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);color:var(--accent);font-family:var(--font-mono);font-size:0.7rem;border-radius:4px;font-weight:700;text-decoration:none;white-space:nowrap;">⬇ Télécharger</a>' +
+      '</div>' +
+      // Visionneuse PDF intégrée (embed avec type forcé)
+      '<embed src="' + url + '" type="application/pdf" width="100%" height="500px" style="border:1px solid var(--border);border-radius:var(--radius);">' +
+      // Fallback si embed non supporté
+      '<p style="display:none;font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Votre navigateur ne supporte pas l\'affichage intégré. <a href="' + url + '" download="' + escHtml(file.name) + '" style="color:var(--accent);">Télécharger le PDF</a></p>';
+  }
+  showToast('success', label + ' importée avec succès !');
+}
+
+// Init database visual list
+renderDB();
+</script>
+</body>
+</html>
